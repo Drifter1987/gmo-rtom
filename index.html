@@ -178,6 +178,16 @@ h3{font-size:17px;line-height:1.35;margin:0 0 6px}
 .inc input:focus{border-color:var(--ink)}
 .inc .tot{font-family:var(--disp);font-size:20px;line-height:1;font-weight:700;white-space:nowrap}
 .inc tr.sum td{border-top:1px solid var(--ink);border-bottom:0;padding-top:9px}
+.dms{margin:22px 0 8px;border:1px solid var(--ink);background:var(--card);padding:16px 16px 14px}
+.dms .sub3{margin-top:0}
+.dml{list-style:none;margin:8px 0 0;padding:0}
+.dmc{border-top:1px solid var(--rule);padding:12px 0 4px}
+.dmh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:8px}
+.dmh h4{margin:0;font-size:16px;line-height:1.3}
+.dmh span{font-size:12.5px;color:var(--muted)}
+.dmt{margin:0 0 8px;padding:10px 12px;background:var(--paper);border-left:3px solid var(--green);font-family:var(--serif);font-size:15px;line-height:1.55}
+.dmb{appearance:none;-webkit-appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 13px/1 var(--sans);padding:9px 12px;border-radius:0;cursor:pointer}
+.dmb:active{background:var(--green);border-color:var(--green)}
 @media(max-width:480px){.bgrid{grid-template-columns:1fr}}
 @media print{.tabs{display:none}body{background:#fff}.chips,.search{display:none}}
 </style>
@@ -329,6 +339,27 @@ setInterval(tick,30000);
 tick();
 })();
 </script>
+<div class="dms" id="dms">
+<h3 class="sub3">DM scripts</h3>
+<p class="subnote">The three messages that follow a comment keyword — the delivery DM, the email ask and the launch-close reminder — written from the channel’s wording. Copy one and fill in the brackets.</p>
+<ol class="dml">
+<li class="dmc">
+<header class="dmh"><h4>The delivery DM</h4><span>Sent the moment someone comments the keyword.</span></header>
+<p class="dmt" id="dmt1">Hey! Here’s the breakdown I promised you 🫡 Open it, try it on your next reel, and lmk how it goes — I’m sharing everything I’ve learned so far 🙏 [link]</p>
+<button type="button" class="dmb" data-c="dmt1">Copy message</button>
+</li>
+<li class="dmc">
+<header class="dmh"><h4>The email ask</h4><span>Sent once the asset is in their hands, before the doors open.</span></header>
+<p class="dmt" id="dmt2">I’m getting 3,000 email sign ups for this launch, and the list gets the doors first 🚀 Drop your email and I’ll send you the link when Creator Breakdowns opens to 14,000 of you 🙏</p>
+<button type="button" class="dmb" data-c="dmt2">Copy message</button>
+</li>
+<li class="dmc">
+<header class="dmh"><h4>The launch-close reminder</h4><span>Sent in the last hours, before the doors close.</span></header>
+<p class="dmt" id="dmt3">Doors to Creator Breakdowns close in 10 hours ⏳ Doors are open only for 5 days — if you want in, comment “JOIN” and I’ll send you the link 🚀</p>
+<button type="button" class="dmb" data-c="dmt3">Copy message</button>
+</li>
+</ol>
+</div>
 </section>
 
 <section id="engine" class="sec wrap">
@@ -1044,6 +1075,33 @@ function initIncome(){
   for(var k in fields){ fields[k].addEventListener('input',update); fields[k].addEventListener('change',update); }
   update();
 }
+function initDM(){
+  var box=document.getElementById('dms'); if(!box) return;
+  var btns=box.querySelectorAll('.dmb');
+  function copyText(txt, btn){
+    function done(ok){
+      btn.textContent=ok?'Copied':'Select the message above and copy it';
+      setTimeout(function(){ btn.textContent='Copy message'; }, 2200);
+    }
+    function legacy(){
+      var ta=document.createElement('textarea');
+      ta.value=txt; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0, txt.length); }catch(e){}
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); done(ok);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ done(true); }, legacy);
+    } else legacy();
+  }
+  Array.prototype.forEach.call(btns, function(b){
+    b.addEventListener('click', function(){
+      var t=document.getElementById(b.getAttribute('data-c'));
+      if(t) copyText(t.textContent, b);
+    });
+  });
+}
 window.addEventListener('scroll',spy,{passive:true});
 window.addEventListener('resize',spy);
 spy();
@@ -1051,6 +1109,7 @@ render();
 buildCal();
 initScorer();
 initIncome();
+initDM();
 })();
 </script>
 </body>
