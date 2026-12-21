@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Comment Engine — master playbook for @martinwang.mp4</title>
+<style>
+:root{
+--paper:#F4F5F0;--card:#FFFFFF;--ink:#161B17;--muted:#5E665E;--faint:#8B928C;
+--rule:#CDD1C6;--rule2:#E2E5DC;
+--green:#0C6846;--green-deep:#0A4C34;--green-wash:#E0EBE3;--green-mid:#7FA591;
+--clay:#B0472A;--clay-wash:#F3E1D9;
+--disp:"DIN Condensed","Avenir Next Condensed","Helvetica Neue",sans-serif;
+--serif:"New York",ui-serif,Georgia,"Times New Roman",serif;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+.wrap{max-width:760px;margin:0 auto;padding-left:20px;padding-right:20px}
+a{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mast{padding:28px 0 22px}
+.mast-meta{display:flex;justify-content:space-between;gap:16px;font-size:12px;line-height:1.3;color:var(--muted)}
+.mast-meta b{font-weight:600;color:var(--ink)}
+.mast h1{font-family:var(--disp);font-weight:700;font-size:clamp(54px,15vw,96px);line-height:.9;letter-spacing:-.005em;margin:22px 0 14px;text-transform:uppercase}
+.deck{font-size:18px;line-height:1.45;margin:0 0 22px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:4px}
+.facts div{padding:10px 10px 0 0}
+.facts div+div{border-left:1px solid var(--rule);padding-left:10px}
+.facts b{display:block;font-family:var(--disp);font-size:34px;font-weight:700;line-height:1;margin-bottom:3px}
+.facts span{display:block;font-size:11.5px;line-height:1.3;color:var(--muted)}
+.tabs{position:sticky;top:0;z-index:60;background:rgba(244,245,240,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.tabs-in{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs-in::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:15px 13px 12px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:first-child{padding-left:0}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--ink)}
+.sec{padding-top:38px;padding-bottom:10px;scroll-margin-top:54px}
+.shead{border-top:2px solid var(--ink);padding-top:10px;margin-bottom:6px}
+.shead h2{font-family:var(--disp);font-weight:700;font-size:44px;line-height:.95;margin:0 0 8px;text-transform:uppercase}
+.lede{font-size:17px;line-height:1.5;margin:0 0 18px;max-width:38em}
+h3{font-size:17px;line-height:1.35;margin:0 0 6px}
+.sub3{margin:26px 0 4px;font-family:var(--disp);font-weight:700;font-size:26px;line-height:1;text-transform:uppercase}
+.subnote{font-size:14px;color:var(--muted);margin:0 0 10px;max-width:44em}
+@media(max-width:480px){.facts b{font-size:26px}.shead h2{font-size:38px}}
+</style>
+</head>
+<body>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;margin:4px 0 12px}
+.tbl th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:6px 8px 6px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+.tbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--rule2);vertical-align:top;font-size:14px}
+.tbl .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl th.r,.tbl td.r{padding-right:0}
+.tbl .no{font-family:var(--disp);font-size:22px;line-height:1;color:var(--green);width:22px}
+.tbl .wt{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.tbl .who{white-space:nowrap;font-weight:600}
+.moves{list-style:none;margin:0;padding:0;counter-reset:mv}
+.move{position:relative;padding:16px 0 16px 50px;border-top:1px solid var(--rule);counter-increment:mv}
+.move:before{content:counter(mv);position:absolute;left:0;top:16px;font-family:var(--disp);font-weight:700;font-size:34px;line-height:1;color:var(--green)}
+.move p{margin:0 0 8px;font-size:15px}
+.move .do{margin:8px 0;padding:8px 11px;background:var(--green-wash);border-left:3px solid var(--green);font-size:14.5px}
+.move .do b{color:var(--green-deep)}
+.move .ev{margin:0;font-size:12.5px;color:var(--muted)}
+.loop{list-style:none;margin:10px 0 6px;padding:0;display:grid;grid-template-columns:1fr;gap:0;counter-reset:lp}
+.loop li{position:relative;padding:12px 0 14px 26px;margin-left:8px;border-left:2px solid var(--ink);counter-increment:lp}
+.loop li:before{content:counter(lp);position:absolute;left:-10px;top:14px;display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font:700 10px/1 var(--sans)}
+.loop h3{margin:0 0 2px;font-size:16px}
+.loop .st{font-family:var(--disp);font-size:24px;line-height:1;margin:0 0 4px}
+.loop p.m{font-size:14px;line-height:1.45;margin:0;color:var(--muted)}
+@media(min-width:720px){
+.loop{grid-template-columns:repeat(5,1fr)}
+.loop li{border-left:0;border-top:2px solid var(--ink);margin:0;padding:16px 10px 0 0}
+.loop li:before{left:0;top:-10px}
+.loop li+li{padding-left:10px}
+}
+.finding{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--rule);align-items:start}
+.finding b{font-family:var(--disp);font-size:36px;line-height:.95;color:var(--green);font-weight:700}
+.finding p{margin:0;font-size:15px;line-height:1.5}
+.finding small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.ladder{list-style:none;margin:6px 0 12px;padding:0}
+.ladder li{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
+.ladder time{font-size:12px;line-height:1.3;color:var(--muted);padding-top:5px}
+.ladder .amt{font-family:var(--disp);font-weight:700;font-size:30px;line-height:1;margin:0 0 5px}
+.ladder blockquote{margin:0 0 5px;font-family:var(--serif);font-size:15px;line-height:1.5}
+.ladder .src{font-size:12px;color:var(--muted);margin:0}
+.split{display:flex;height:28px;border:1px solid var(--ink);margin:10px 0;overflow:hidden;background:var(--card)}
+.split i{display:block;height:100%}
+.split .g1{flex:2.8;background:var(--green-deep)}
+.split .g2{flex:4.3;background:var(--green)}
+.split .g3{flex:3.7;background:var(--green-mid)}
+.split .g4{flex:.1;min-width:5px;background:var(--clay)}
+.dot{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:baseline}
+.dot.g1{background:var(--green-deep)}.dot.g2{background:var(--green)}.dot.g3{background:var(--green-mid)}.dot.g4{background:var(--clay)}
+.ctl{margin:2px 0 4px}
+.search{display:block;margin:0 0 10px}
+.search input{width:100%;padding:11px 12px;border:1px solid var(--ink);background:var(--card);font:16px/1.3 var(--sans);border-radius:0;-webkit-appearance:none;appearance:none;color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chips button{border:1px solid var(--rule);background:var(--card);color:var(--ink);font:600 13px/1 var(--sans);padding:9px 11px;border-radius:999px;cursor:pointer}
+.chips button i{font-style:normal;font-weight:400;color:var(--muted);margin-left:4px}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips button.on i{color:rgba(244,245,240,.72)}
+.count{font-size:12.5px;color:var(--muted);margin:0 0 2px}
+.lib{list-style:none;margin:0;padding:0}
+.rc{padding:14px 0;border-top:1px solid var(--rule)}
+.rc-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.rc-top time{font-variant-numeric:tabular-nums}
+.rc-v{font-family:var(--disp);font-size:21px;color:var(--ink);line-height:1}
+.rc-role{font-weight:600;color:var(--ink)}
+.rc-role.o{color:var(--clay)}
+.rc-score{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-act{margin:5px 0 0;font-size:15px;line-height:1.45}
+.rc-money{margin:7px 0 0;font-family:var(--serif);font-size:14.5px;line-height:1.5;padding-left:10px;border-left:2px solid var(--clay)}
+.rc-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:7px;font-size:12px}
+.rc-kw{border:1px solid var(--green);color:var(--green-deep);padding:2px 7px;font-weight:600}
+.rc-chk{color:var(--muted)}
+.rc-src{margin-left:auto;white-space:nowrap}
+.meth p,.meth li{font-size:15px;line-height:1.55}
+.meth ul{margin:6px 0 10px;padding-left:18px}
+.meth li{margin-bottom:5px}
+.meth h3{margin-top:20px}
+.srcs li{word-break:break-all}
+.foot{border-top:2px solid var(--ink);margin-top:30px;padding:14px 0 46px;font-size:12px;line-height:1.5;color:var(--muted)}
+.board{margin:22px 0 8px;border:1px solid var(--ink);background:var(--card);padding:16px 16px 14px}
+.board .sub3{margin-top:0}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:10px 0 12px}
+.bf{display:block}
+.bf span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.bf input{width:100%;padding:9px 10px;border:1px solid var(--rule);background:var(--paper);font:15px/1.3 var(--sans);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.bf input:focus{border-color:var(--ink)}
+.bout{border-top:2px solid var(--ink);padding-top:10px}
+.bstate{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--muted)}
+.btime{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}
+.btime b{font-family:var(--disp);font-weight:700;font-size:56px;line-height:.9}
+.btime span{font-size:12px;color:var(--muted);margin-right:14px}
+.bgoal{margin:0 0 6px;font-size:14px}
+.bbar{height:14px;border:1px solid var(--ink);background:var(--paper);overflow:hidden}
+.bbar i{display:block;height:100%;background:var(--green);width:0}
+.cal{margin:6px 0 14px}
+.cal td{padding:7px 8px 7px 0;border-bottom:1px solid var(--rule2);vertical-align:baseline;font-size:13.5px}
+.cal tr.cal-w td{border-bottom:1px solid var(--ink);padding:18px 0 4px;font-family:var(--disp);font-weight:700;font-size:22px;line-height:1;text-transform:uppercase}
+.cal tr.cal-w.lw td{color:var(--clay)}
+.cal .cday{color:var(--muted);font-size:12px;white-space:nowrap;padding-right:10px}
+.cal .cslot{font-weight:600;white-space:nowrap}
+.cal .cmodel{text-align:right;color:var(--muted);font-size:12px}
+.cal .cmodel a{font-weight:600;font-size:13px}
+.cal .cmodel span{margin-left:6px}
+.cal tr.lwrow td{background:var(--clay-wash)}
+.score{margin:20px 0 14px;border:1px solid var(--ink);background:var(--card);padding:16px 16px 14px}
+.score .sub3{margin-top:0}
+.scap{display:block;margin:0 0 10px}
+.scap textarea{width:100%;padding:10px 11px;border:1px solid var(--rule);background:var(--paper);font:15px/1.5 var(--sans);color:var(--ink);border-radius:0;resize:vertical;-webkit-appearance:none;appearance:none}
+.scap textarea:focus{border-color:var(--ink)}
+.sc-list{list-style:none;margin:0 0 10px;padding:0;border-top:1px solid var(--rule)}
+.sc-list li{border-bottom:1px solid var(--rule2)}
+.scl{display:flex;align-items:center;gap:10px;padding:9px 2px;cursor:pointer}
+.scl input{width:18px;height:18px;margin:0;accent-color:var(--green)}
+.sc-no{font-family:var(--disp);font-size:22px;line-height:1;color:var(--green);width:22px}
+.sc-name{font-size:14.5px;font-weight:600;flex:1}
+.sc-wt{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sc-out{border-top:2px solid var(--ink);padding-top:10px}
+.sc-score{margin:0 0 4px;font-size:14px}
+.sc-score b{font-family:var(--disp);font-size:44px;line-height:1;font-weight:700;margin-right:4px}
+.sc-next{margin:0;font-size:14px;line-height:1.45}
+@media(max-width:480px){.bgrid{grid-template-columns:1fr}}
+@media print{.tabs{display:none}body{background:#fff}.chips,.search{display:none}}
+</style>
+<header class="mast wrap">
+<div class="mast-meta"><span><b>Master playbook</b></span><span>Scraped from the public reels tab</span></div>
+<h1>The Comment Engine</h1>
+<p class="deck">How one creator turns 341 free reels into a 14,000-person list, a five-day launch, and income claims that climb — and the eight steps to run the same machine.</p>
+<div class="facts">
+<div><b>341</b><span>reels, 20 Aug 2025 to 13 Dec 2026</span></div>
+<div><b>52.7M</b><span>views across them</span></div>
+<div><b>38</b><span>reels ask for a comment keyword</span></div>
+<div><b>14</b><span>reels over 1M views</span></div>
+</div>
+</header>
+<nav class="tabs" aria-label="Sections">
+<div class="tabs-in wrap">
+<a class="tab on" href="#playbook">Playbook</a>
+<a class="tab" href="#engine">Engine</a>
+<a class="tab" href="#income">Income</a>
+<a class="tab" href="#library">Reel library</a>
+<a class="tab" href="#method">Method</a>
+</div>
+</nav>
+<main>
+
+<section id="playbook" class="sec wrap">
+<header class="shead">
+<h2>Playbook</h2>
+<p class="lede">The business the captions describe, in the order it runs. Each step says what to do and links the reel that proves it. The engine tab carries the numbers; the income tab carries the claims.</p>
+</header>
+<ol class="moves">
+<li class="move">
+<h3>Name the person and the promise.</h3>
+<p>The bio says it in four words: “Making content strategy simple.” The paid product is Creator Breakdowns — breakdowns of viral creators, sold to the creators he cannot take 1:1 (ten a month).</p>
+<p class="do"><b>Do:</b> write the bio as one promise for one kind of person. Name the paid tier in the same words.</p>
+<p class="ev">Proof: the profile bio · <a href="https://www.instagram.com/reel/Dg5kk-QydLv/">Dg5kk-QydLv</a> — “the 10 high profile I’m able to work with 1:1 every month”.</p>
+</li>
+<li class="move">
+<h3>Publish proof, hold the offer back.</h3>
+<p>333 of the 341 reels sell nothing. They teach a tactic (57 reels), tell a personal story (38), post a position or a mood (144), or ask a question (23). Only 8 reels — 2.3% — are offer or urgency posts.</p>
+<p class="do"><b>Do:</b> fill the feed with proof — about nine free reels for every one that sells.</p>
+<p class="ev">Proof: the role mix in the Engine tab.</p>
+</li>
+<li class="move">
+<h3>Make the tactical breakdown the unit.</h3>
+<p>101 captions carry a tactic — a breakdown, a hook, a format, a script, a system. Thirty name a format outright: trial reels, green screen, stitches, B-roll. The reel has one shape: the hook, the structure, why it worked, the template.</p>
+<p class="do"><b>Do:</b> one reel, one breakdown. Name the parts a viewer can copy before they scroll.</p>
+<p class="ev">Proof: the nine checks, Engine tab (check 4 — tactical value, 101 reels).</p>
+</li>
+<li class="move">
+<h3>Trade the breakdown for one word.</h3>
+<p>38 reels ask for a single comment. “Comment ‘BREAKDOWN’ and I’ll send you a breakdown I made…”; “Comment ‘HOOKS’ to get 100+ proven viral hooks with examples.” The words repeat: HOOKS (6), BREAKDOWN (5), CHECKLIST (3), FORMATS (3), UGC (2), VIEWER (2), JOIN (2) — then 15 one-off words (SAUCE, STANLEY, GEAR, WATER…).</p>
+<p class="do"><b>Do:</b> one keyword for one asset, said in the caption. Answer every comment with the DM.</p>
+<p class="ev">Proof: keyword reels pull a 51,900 median view count. The rest of the feed sits at 14,100.</p>
+</li>
+<li class="move">
+<h3>Send the magnet; collect the email.</h3>
+<p>56 captions mention a free asset — “100 proven viral formats”, “100+ proven viral hooks with examples”, the viral video checklist, the Notion planner, “the breakdown I used to gain 20M views”. By December 2026 the list held 14,000 addresses.</p>
+<p class="do"><b>Do:</b> one asset per keyword, delivered in a DM. Ask for the email in the DM and mail it there.</p>
+<p class="ev">Proof: lead-magnet reels (8) and DM or link CTAs (6), listed in the Reel library.</p>
+</li>
+<li class="move">
+<h3>Launch to the list, in a five-day window.</h3>
+<p>“Doors are opening today to 14,000 of you guys on the list.” “Doors are open only for 5 days.” “Doors to Creator Breakdowns close in 10 hours.” Opened 8 December 2026, closed 13 December — five days. The goal was 3,000 email sign-ups; it fell in the first two days.</p>
+<p class="do"><b>Do:</b> launch to your list only. Open publicly, count the days, close with the hours.</p>
+<p class="ev">Proof: <a href="https://www.instagram.com/reel/Dgsp0Byyujo/">Dgsp0Byyujo</a> (8 Dec) · <a href="https://www.instagram.com/reel/Dg5kk-QydLv/">Dg5kk-QydLv</a> (13 Dec).</p>
+</li>
+<li class="move">
+<h3>Publish the number, then the lesson.</h3>
+<p>30 reels carry an income or social-proof claim. The figures climb in public: $6k, $10k in two days, $12k in three days, $40k across three streams at 20, “over $150k in 7 months”. The caption nearly always pairs the number with the instruction — “I technically made $12k in 3 days, but it also took 4 months of grinding.”</p>
+<p class="do"><b>Do:</b> post the real figure and the real period. End on the line that tells the reader what to do.</p>
+<p class="ev">Proof: the full ladder in the Income tab.</p>
+</li>
+<li class="move">
+<h3>Split the income before you need to.</h3>
+<p>November 2026, line by line: $2.8k from the old business, $4.3k from Airbnb, $3.7k from content and brand consulting, $100 from an investment account. $10.9k across four streams — the launch is one line, not the month.</p>
+<p class="do"><b>Do:</b> name every stream. Never let a launch month be the only month.</p>
+<p class="ev">Proof: <a href="https://www.instagram.com/reel/DgEg_MBgE8A/">DgEg_MBgE8A</a>.</p>
+</li>
+</ol>
+<p class="lede" style="margin-top:18px">The end state: the 1:1 sells the slots (ten a month); Creator Breakdowns sells the system to everyone else. The waitlist runs on one DM — “Dm me ‘waitlist’ if you want to be considered for the 1:1 program” (<a href="https://www.instagram.com/reel/DbmjApugqIX/">DbmjApugqIX</a>).</p>
+<h3 class="sub3" id="calendar">The four-week calendar</h3>
+<p class="subnote">Built from the playbook: five proof reels, one keyword reel and one personal story every week. Week 4 is the launch week. Every slot links a reel from the library to copy.</p>
+<table class="tbl cal" aria-label="Four-week posting calendar">
+<tbody id="cal"></tbody>
+</table>
+<div class="board" id="lboard">
+<h3 class="sub3">Launch board</h3>
+<p class="subnote">Set your dates and your goal. The board counts the days and hours left and shows the sign-up goal against the list size. It starts on the December 2026 template — 14,000 on the list, 3,000 sign-ups, doors open 8 December and closed 13 December. Your numbers are saved on this page, so a reload keeps them.</p>
+<div class="bgrid">
+<label class="bf"><span>Doors open</span><input id="lbO" type="datetime-local" step="60"></label>
+<label class="bf"><span>Doors close</span><input id="lbC" type="datetime-local" step="60"></label>
+<label class="bf"><span>Sign-up goal</span><input id="lbG" type="number" inputmode="numeric" min="0" step="100" value="3000"></label>
+<label class="bf"><span>List size</span><input id="lbL" type="number" inputmode="numeric" min="1" step="100" value="14000"></label>
+</div>
+<div class="bout" aria-live="polite">
+<p class="bstate" id="lbS">Set both dates to see the countdown.</p>
+<p class="btime"><b id="lbD">0</b><span>days</span><b id="lbH">0</b><span>hours</span></p>
+<p class="bgoal" id="lbT">3,000 sign-ups from 14,000 on the list — 21% of the list.</p>
+<div class="bbar" aria-hidden="true"><i id="lbF"></i></div>
+</div>
+</div>
+<script>
+(function(){
+'use strict';
+var K='comment-engine-launch-v1';
+var o=document.getElementById('lbO'), c=document.getElementById('lbC'), g=document.getElementById('lbG'), l=document.getElementById('lbL');
+var S=document.getElementById('lbS'), DD=document.getElementById('lbD'), HH=document.getElementById('lbH'), T=document.getElementById('lbT'), F=document.getElementById('lbF');
+if(!o||!c||!g||!l||!S||!DD||!HH||!T||!F) return;
+var DEF={o:'2026-12-08T12:00', c:'2026-12-13T12:00', g:3000, l:14000};
+function store(){ try{ localStorage.setItem(K, JSON.stringify({o:o.value,c:c.value,g:g.value,l:l.value})); }catch(e){} }
+function load(){
+  try{
+    var r=JSON.parse(localStorage.getItem(K)||'null');
+    if(r&&typeof r==='object'){
+      if(typeof r.o==='string'&&r.o) o.value=r.o;
+      if(typeof r.c==='string'&&r.c) c.value=r.c;
+      if(r.g!==undefined&&r.g!=='') g.value=r.g;
+      if(r.l!==undefined&&r.l!=='') l.value=r.l;
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+if(!load()){ o.value=DEF.o; c.value=DEF.c; g.value=DEF.g; l.value=DEF.l; }
+function num(v){ var n=parseInt(v,10); return (isFinite(n)&&n>0)?n:0; }
+function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function tick(){
+  var gv=num(g.value), lv=num(l.value);
+  var pct=lv>0?Math.min(100,Math.round(gv/lv*100)):0;
+  T.textContent=lv>0?(fmt(gv)+' sign-ups from '+fmt(lv)+' on the list — '+pct+'% of the list.'):(fmt(gv)+' sign-ups.');
+  F.style.width=pct+'%';
+  var od=o.value?new Date(o.value).getTime():NaN;
+  var cd=c.value?new Date(c.value).getTime():NaN;
+  if(!isFinite(od)||!isFinite(cd)){ S.textContent='Set both dates to see the countdown.'; DD.textContent='0'; HH.textContent='0'; return; }
+  var now=Date.now(), target=null;
+  if(now<od){ target=od; S.textContent='Doors open in'; }
+  else if(now<cd){ target=cd; S.textContent='Open now — doors close in'; }
+  else { S.textContent='Doors closed.'; }
+  if(target===null){ DD.textContent='0'; HH.textContent='0'; return; }
+  var ms=Math.max(0,target-now);
+  DD.textContent=String(Math.floor(ms/86400000));
+  HH.textContent=String(Math.floor((ms%86400000)/3600000));
+}
+function changed(){ store(); tick(); }
+var fields=[o,c,g,l];
+for(var i=0;i<fields.length;i++){ fields[i].addEventListener('input',changed); fields[i].addEventListener('change',changed); }
+setInterval(tick,30000);
+tick();
+})();
+</script>
+</section>
+
+<section id="engine" class="sec wrap">
+<header class="shead">
+<h2>The engine</h2>
+<p class="lede">Five stations, in order. The number on each is what the 341 reels put behind it.</p>
+</header>
+<ol class="loop">
+<li><h3>Post proof</h3><p class="st">341 reels · 52.7M</p><p class="m">Teach, tell the story, take a position. 333 of the 341 carry no offer.</p></li>
+<li><h3>Ask for a word</h3><p class="st">38 reels · 22 words</p><p class="m">“Comment BREAKDOWN and I’ll send you…” One word per asset.</p></li>
+<li><h3>Send the magnet</h3><p class="st">56 captions</p><p class="m">100 hooks, 100 formats, the Notion planner, the breakdown — free, by DM.</p></li>
+<li><h3>Hold the list</h3><p class="st">14,000</p><p class="m">3,000 sign-ups in two days for the December 2026 launch.</p></li>
+<li><h3>Open and close</h3><p class="st">8 reels · 5 days</p><p class="m">Doors open to the list, then “Doors close in 10 hours.”</p></li>
+</ol>
+<p class="subnote">The loop restarts: the launch becomes content — the results and the breakdown posts — and those reels fill the next list.</p>
+<h3 class="sub3">The nine checks</h3>
+<p class="subnote">What a reel does, read from its caption. A reel’s score is the sum of the weights it earns, divided by 9. The weights are my judgement, not Instagram data.</p>
+<table class="tbl">
+<thead><tr><th class="no">#</th><th>Check</th><th class="r">Weight</th><th>What I look for</th><th class="r">Reels</th></tr></thead>
+<tbody>
+<tr><td class="no">1</td><td>Hook in the first line</td><td class="r wt">0.75</td><td>A question in the first 110 characters, or a POV opening.</td><td class="r">18</td></tr>
+<tr><td class="no">2</td><td>Format named</td><td class="r wt">0.6</td><td>Trial reel, green screen, stitch, series, B-roll, format, clip.</td><td class="r">30</td></tr>
+<tr><td class="no">3</td><td>Personal story</td><td class="r wt">0.5</td><td>My mom, my girlfriend, dropout, failed, debt, fired, grew up.</td><td class="r">58</td></tr>
+<tr><td class="no">4</td><td>Tactical value</td><td class="r wt">0.7</td><td>Breakdown, how-to, hook, script, template, framework, strategy, tips.</td><td class="r">101</td></tr>
+<tr><td class="no">5</td><td>Keyword CTA</td><td class="r wt">0.9</td><td>“Comment WORD and I’ll send you…” — quoted or unquoted.</td><td class="r">38</td></tr>
+<tr><td class="no">6</td><td>Lead magnet</td><td class="r wt">0.8</td><td>Checklist, template, Notion, guide, file, “send you”, “for free”, 100+.</td><td class="r">56</td></tr>
+<tr><td class="no">7</td><td>Paid offer</td><td class="r wt">0.55</td><td>Creator Breakdowns, doors, waitlist, 1:1, coaching program, apply.</td><td class="r">8</td></tr>
+<tr><td class="no">8</td><td>Income / social proof</td><td class="r wt">0.5</td><td>A dollar figure next to made, generated, income, month, streams, bank.</td><td class="r">30</td></tr>
+<tr><td class="no">9</td><td>DM / link CTA</td><td class="r wt">0.85</td><td>DM me, DM “word”, message me, link in bio.</td><td class="r">6</td></tr>
+</tbody>
+</table>
+<div class="score" id="scorer">
+<h3 class="sub3">Score a draft</h3>
+<p class="subnote">Paste a caption draft, tick the nine checks it earns, and read the score. Everything stays in this page — nothing is sent anywhere.</p>
+<label class="scap"><span class="vh">Caption draft</span><textarea id="scText" rows="4" placeholder="Paste the caption draft here"></textarea></label>
+<ul class="sc-list" id="scList"></ul>
+<div class="sc-out" aria-live="polite">
+<p class="sc-score"><b id="scScore">0/9</b><span id="scPct"> · 0%</span></p>
+<p class="sc-next" id="scNext">Tick the checks the draft earns.</p>
+</div>
+</div>
+<h3 class="sub3">What the numbers say</h3>
+<div class="finding"><b>3.7×</b><p>Keyword reels pull a 51,900 median view count. The other 303 reels sit at 14,100.<small>38 keyword reels against 303 without</small></p></div>
+<div class="finding"><b>3 / 4</b><p>Three of the four largest reels — 4.7M, 3.9M and 2.4M — run none of the nine checks: no tactic named, no keyword, no DM link. The fourth, at 2.9M, is a Money story.<small>All four are listed in the library, newest first</small></p></div>
+<div class="finding"><b>7 / 14</b><p>Seven of the 14 reels over 1M are Mindset / life — six of them score zero. The three keyword reels in the club (BACKGROUND, HOOKS, FORMATS) reach 1.1M–2.0M.<small>Filter the library by 1M+</small></p></div>
+<div class="finding"><b>2.3%</b><p>Eight of the 341 reels are offer or urgency posts. The other 333 are the free engine that feeds them.<small>8 offer reels against 333 free ones</small></p></div>
+<h3 class="sub3">Role mix</h3>
+<p class="subnote">Each reel gets one role, read from its caption. The median is the middle view count for that role.</p>
+<table class="tbl">
+<thead><tr><th>Role</th><th class="r">Reels</th><th class="r">Median views</th><th class="r">Average views</th></tr></thead>
+<tbody>
+<tr><td class="who">Mindset / life</td><td class="r">144</td><td class="r">13,900</td><td class="r">193,306</td></tr>
+<tr><td class="who">Tactical value</td><td class="r">57</td><td class="r">13,200</td><td class="r">90,442</td></tr>
+<tr><td class="who">Personal story</td><td class="r">38</td><td class="r">23,100</td><td class="r">140,485</td></tr>
+<tr><td class="who">Comment CTA</td><td class="r">35</td><td class="r">45,000</td><td class="r">212,145</td></tr>
+<tr><td class="who">Money story</td><td class="r">28</td><td class="r">14,000</td><td class="r">164,969</td></tr>
+<tr><td class="who">Engagement bait</td><td class="r">23</td><td class="r">10,300</td><td class="r">61,082</td></tr>
+<tr><td class="who">Lead magnet</td><td class="r">8</td><td class="r">23,400</td><td class="r">61,724</td></tr>
+<tr><td class="who">Offer / scarcity</td><td class="r">8</td><td class="r">32,600</td><td class="r">54,738</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="income" class="sec wrap">
+<header class="shead">
+<h2>Income</h2>
+<p class="lede">What the captions say the machine has paid — in the channel’s own words, each line linked to its reel. These are claims from the captions, not verified accounts.</p>
+</header>
+<ol class="ladder">
+<li><time>3 Sep 2025</time><div><p class="amt">$10k / month</p><blockquote>“I guess $10k/month with my business, but I only kept like $4k.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DOJVg4-AP-k/">DOJVg4-AP-k</a></p></div></li>
+<li><time>8 Dec 2025</time><div><p class="amt">$6k</p><blockquote>“Even tho we made $6k I don’t feel any better or any different.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DR_WC0nAM1Q/">DR_WC0nAM1Q</a></p></div></li>
+<li><time>10 Dec 2025</time><div><p class="amt">$10k / 2 days</p><blockquote>“In the last 2 days I made $10k with my friend offering our coaching program.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DSElbT1AEyl/">DSElbT1AEyl</a></p></div></li>
+<li><time>19 Dec 2025</time><div><p class="amt">$100k / goal</p><blockquote>“Day 3 — Project $100k in my bank.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DSbd6K_AGEA/">DSbd6K_AGEA</a></p></div></li>
+<li><time>15 Jan 2026</time><div><p class="amt">$12.6k of $100k</p><blockquote>“Day 24 road to my first $100k — $12.6k/$100k.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DTg_UzeAIgy/">DTg_UzeAIgy</a></p></div></li>
+<li><time>22 Jan 2026</time><div><p class="amt">$12k / 3 days</p><blockquote>“we made $12k in the last 3 days… that’s literally the most money I’ve ever frickin made.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DTzKRDAALEu/">DTzKRDAALEu</a></p></div></li>
+<li><time>6 Mar 2026</time><div><p class="amt">$12k / 3 days</p><blockquote>“I technically made $12k in 3 days, but it also took 4 months of grinding to get to those 3 days.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DVjtWOVCfM8/">DVjtWOVCfM8</a></p></div></li>
+<li><time>14 Apr 2026</time><div><p class="amt">$50k months</p><blockquote>“…all my ‘hard work’ has been responsible for the $50k months.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DXGC4RtAHv1/">DXGC4RtAHv1</a></p></div></li>
+<li><time>29 May 2026</time><div><p class="amt">$50k</p><blockquote>“But I still made $50k off of it.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DY5-fzJgZ-B/">DY5-fzJgZ-B</a></p></div></li>
+<li><time>4 Sep 2026</time><div><p class="amt">$150k / 7 months</p><blockquote>“I’ve been able to make over $150k in probably THE most saturated niche on instagram in 7 months.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/Dc2ifVnAT4v/">Dc2ifVnAT4v</a></p></div></li>
+<li><time>21 Sep 2026</time><div><p class="amt">$40k / 3 streams</p><blockquote>“$40k across my 3 income streams at 20.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/Ddh75MJgS1b/">Ddh75MJgS1b</a></p></div></li>
+<li><time>23 Nov 2026</time><div><p class="amt">$10.9k / month</p><blockquote>“$2.8k from the old business, $4.3k from my Airbnb, $3.7k from content/brand consulting, $100 from my… investment account.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DgEg_MBgE8A/">DgEg_MBgE8A</a></p></div></li>
+<li><time>8 Dec 2026</time><div><p class="amt">3,000 sign-ups</p><blockquote>“my goal is to get 3,000 email sign ups for this launch… We hit that number in the first 2 days… the doors are opening today to 14,000 of you guys on the list.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/Dgsp0Byyujo/">Dgsp0Byyujo</a></p></div></li>
+<li><time>9 Dec 2026</time><div><p class="amt">$17k / debt</p><blockquote>“1 year later… I was $17k in debt from courses, ad spend, and an Airbnb I was running.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/Dgvr-qnAveg/">Dgvr-qnAveg</a></p></div></li>
+<li><time>13 Dec 2026</time><div><p class="amt">Closing day</p><blockquote>“Doors to Creator Breakdowns close in 10 hours.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/Dg5kk-QydLv/">Dg5kk-QydLv</a></p></div></li>
+</ol>
+<h3 class="sub3">November 2026, line by line</h3>
+<p class="subnote">The one month he broke down in the caption: $10.9k across four streams.</p>
+<div class="split" role="img" aria-label="November 2026: old business 2.8k, Airbnb 4.3k, consulting 3.7k, investments 0.1k">
+<i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i>
+</div>
+<table class="tbl">
+<thead><tr><th>Stream</th><th class="r">Amount</th><th class="r">Share</th></tr></thead>
+<tbody>
+<tr><td><span class="dot g1"></span>The old business</td><td class="r">$2,800</td><td class="r">25.7%</td></tr>
+<tr><td><span class="dot g2"></span>Airbnb</td><td class="r">$4,300</td><td class="r">39.4%</td></tr>
+<tr><td><span class="dot g3"></span>Content / brand consulting</td><td class="r">$3,700</td><td class="r">33.9%</td></tr>
+<tr><td><span class="dot g4"></span>Investments</td><td class="r">$100</td><td class="r">0.9%</td></tr>
+<tr><td class="who">Total</td><td class="r who">$10,900</td><td class="r">100%</td></tr>
+</tbody>
+</table>
+<p class="subnote">Read the ladder as the proof the offer needs, not as a forecast. The first claim lands three weeks after reel one; the $100k goal series starts in December 2025 and runs for months.</p>
+</section>
+
+<section id="library" class="sec wrap">
+<header class="shead">
+<h2>Reel library</h2>
+<p class="lede">All 341 reels, newest first. Every row carries its role, its score on the nine checks, the keyword it asks for, any money it mentions, and a link to the reel itself.</p>
+</header>
+<div class="ctl">
+<label class="search"><span class="vh">Search reels</span><input id="q" type="search" placeholder="Search keyword, money, date, code" autocomplete="off"></label>
+<div class="chips" id="chips" role="group" aria-label="Filter reels">
+<button type="button" data-f="all" class="on">All <i>341</i></button>
+<button type="button" data-f="kw">Keyword CTA <i>38</i></button>
+<button type="button" data-f="offer">Offer <i>8</i></button>
+<button type="button" data-f="money">Money <i>37</i></button>
+<button type="button" data-f="big">1M+ <i>14</i></button>
+</div>
+<p class="count" id="count" role="status">Showing all 341 reels, newest first.</p>
+</div>
+<ol class="lib" id="lib"></ol>
+<noscript><p class="subnote">The list is drawn by the script on this page. Open the HTML in a browser to see all 341 reels.</p></noscript>
+</section>
+<section id="method" class="sec wrap">
+<header class="shead">
+<h2>Method</h2>
+<p class="lede">Where the numbers come from and what they mean — so the file can be checked and rebuilt.</p>
+</header>
+<div class="meth">
+<h3>What was collected</h3>
+<p>Every reel on the public reels tab of <a href="https://www.instagram.com/martinwang.mp4/reels/">instagram.com/martinwang.mp4</a> — 341 reels, 20 August 2025 to 13 December 2026. Views are the numbers on the tiles. Each caption came from Instagram’s public embed page for that reel. The profile bio and its link (joincreativemode.com) were read from the profile header.</p>
+<h3>How the dates were read</h3>
+<p>Each reel’s date is decoded from its shortcode — the timestamp Instagram puts inside the code. It marks the day the reel was posted.</p>
+<h3>The checks and the score</h3>
+<p>The nine checks are listed in the Engine tab with their weights and the phrases I looked for. A reel earns a check when its caption matches; its score is the sum of the weights it earns, divided by 9. The weights are my judgement — the reach numbers are facts, the checks are a reading.</p>
+<h3>The roles</h3>
+<p>One role per reel, chosen from the caption in this order: Offer / scarcity, Comment CTA, Money story, Personal story, Tactical value, Lead magnet, Engagement bait, and Mindset / life when nothing else fits.</p>
+<h3>The money lines</h3>
+<p>Dollar figures are quoted from the captions and capped at about 115 characters. They are the channel’s claims, not audited numbers. The November 2026 split adds up to the $10.9k he gives in the caption.</p>
+<h3>Limits</h3>
+<ul>
+<li>Captions only. Audio and video frames were not analysed, so the checks describe what was written about a reel, not what is in it.</li>
+<li>Views drift. These are the numbers on the tiles when collected; they will change.</li>
+<li>A reel can only score the checks its caption gives away — silence is why most reels score low.</li>
+<li>A caption can change or a reel can be deleted; the link is the source of truth.</li>
+</ul>
+<h3>Sources</h3>
+<ul class="srcs">
+<li>Profile — <a href="https://www.instagram.com/martinwang.mp4/">instagram.com/martinwang.mp4</a></li>
+<li>Reels tab — <a href="https://www.instagram.com/martinwang.mp4/reels/">instagram.com/martinwang.mp4/reels</a></li>
+<li>Any reel — <a href="https://www.instagram.com/reel/Dg5kk-QydLv/">example reel</a> · the pattern is instagram.com/reel/CODE/ — every library row links its reel.</li>
+<li>Caption embeds — instagram.com/p/CODE/embed/captioned/</li>
+<li>Site in bio — joincreativemode.com</li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="wrap"><p class="foot">Built from the public reels tab of @martinwang.mp4: 341 reels, 20 Aug 2025 to 13 Dec 2026. Views are the tile counts; captions are quoted, not verified. Weights, roles and checks are my reading of the captions.</p></footer>
+
+<script>
+(function(){
+'use strict';
+var W=[0.75,0.6,0.5,0.7,0.9,0.8,0.55,0.5,0.85];
+var ROLES={T:'Tactical value',P:'Personal story',M:'Mindset / life',S:'Money story',E:'Engagement bait',C:'Comment CTA',L:'Lead magnet',O:'Offer / scarcity'};
+var RAW=`
+2025-08-20|DNmHC06AAjn|25400|T|8||
+2025-08-22|DNpCSSeg9ke|2754|T|8||
+2025-08-23|DNrkUiLwLG9|2063|T|8||
+2025-08-24|DNuD08aQNkh|1824|P|c||
+2025-08-25|DNwv19oQD5B|1639|T|8||
+2025-08-26|DN1YtXQQO-n|1257|T|8||
+2025-08-26|DNzYbMsQDyi|1857|P|4||
+2025-08-28|DN4m93xAC-d|1127|T|8||
+2025-08-29|DN7ZwHtDWjr|1288|T|8||
+2025-08-30|DN92U0CgIKe|1008|T|8||
+2025-08-31|DOAoDEtDRLA|1249|T|8||
+2025-09-01|DODQA_7AABD|911|M|0||
+2025-09-02|DOFmY6JgJF3|1174|T|8||
+2025-09-03|DOJVg4-AP-k|837|S|3s||I’ve done nothing significant thus far, only accomplished top 100 in Canada for a video game once lol and I guess…
+2025-09-03|DOIRTV2ANCP|873|T|a||
+2025-09-05|DOMziLsgOys|891|T|8||
+2025-09-06|DOPdt5wAItS|1032|T|14||
+2025-09-07|DOSEDARgNjJ|2695|E|0||
+2025-09-08|DOUuIYtAA2W|1275|T|8||
+2025-09-09|DOYMqEiAE1q|1017|T|8||
+2025-09-10|DOZudfKgETA|895|M|0||
+2025-09-11|DOcqnVbAK-0|2762|P|84||
+2025-09-12|DOhR-dvAL1P|1225|P|4||
+2025-09-12|DOfDRDSAEGs|1021|T|8||
+2025-09-13|DOjxUMTgJJU|881|M|0||
+2025-09-15|DOmuMGKgIbR|1167|M|0||
+2025-09-16|DOpHxVcAPbf|1301|M|0||
+2025-09-17|DOsBakMAAzF|2725|M|0||
+2025-09-18|DOudYiXgD0W|2722|M|0||
+2025-09-19|DOw4emsAB4m|2620|M|0||
+2025-09-20|DOzotD4AH_u|4392|L|80||
+2025-09-21|DO2MJ74gE7S|1555|M|0||
+2025-09-22|DO7Fh7OAE8Z|2718|E|1||
+2025-09-22|DO4uAWuABoq|2733|E|0||
+2025-09-24|DO-X0D4AC-h|1307|M|0||
+2025-09-25|DPAleUQAEP-|1185|M|0||
+2025-09-26|DPDH3YhAEWh|2554|M|0||
+2025-09-27|DPFkG0AAC0G|1220|E|0||
+2025-09-28|DPKK1AZgMUx|3052|T|8||
+2025-09-28|DPIMJDsAKmw|1985|M|0||
+2025-09-30|DPNW6aQAOjQ|4408|M|0||
+2025-10-01|DPSRHIagKHH|1994|E|1||🤨 No but for real, you are worth $500 million dollars and so much more!!
+2025-10-01|DPP8xhxgKR9|2058|M|0||
+2025-10-03|DPXYrAUgOp7|2922|P|4||
+2025-10-03|DPVVbbPDRbZ|74500|P|4||
+2025-10-06|DPfC5CnABuq|6492|M|0||
+2025-10-06|DPc_AfMAMbx|3193|M|0||
+2025-10-08|DPkJE4RjVbf|2704|M|0||
+2025-10-08|DPhypu1AOMm|4456|T|8||
+2025-10-09|DPmxNxWgB8l|2690|E|1||
+2025-10-11|DPpskGRAOI4|3360|M|74||
+2025-10-12|DPsgK0pgB9g|2902|P|c||
+2025-10-13|DPuvYGtAEcU|17700|M|0||
+2025-10-14|DPxTDM1AISM|8288|P|4||
+2025-10-15|DPz91mogFI_|491000|M|0||
+2025-10-16|DP2mPhrAE36|4860|M|0||
+2025-10-17|DP49KE2gAFQ|6447|M|0||
+2025-10-18|DP8IyoVjZia|512000|M|0||
+2025-10-19|DP-PSFxgE_E|26400|M|0||
+2025-10-20|DQA_xy2gHIb|860000|P|4||
+2025-10-21|DQDgyv2AGSM|270000|L|w||
+2025-10-22|DQGCrMrAEti|15600|M|0||
+2025-10-23|DQIuxcYALdE|5812|C|1c|SYSTEM|
+2025-10-24|DQLNXj8gF6G|11200|M|0||
+2025-10-25|DQP3VjxADeo|183000|P|c||
+2025-10-25|DQNq431AAC0|34000|P|4||
+2025-10-27|DQS8h0ugHkq|6775|P|4||
+2025-10-28|DQXnUh4gLsF|762000|P|5||
+2025-10-28|DQVQ9XogL9G|352000|T|14||
+2025-10-30|DQc31JnAHAD|23100|P|4||
+2025-10-30|DQayONKgKhy|34900|T|8||
+2025-10-31|DQfZItNALWe|10600|M|0||
+2025-11-02|DQi4CwzAB_V|22400|E|1||
+2025-11-02|DQiVCQTjQ2U|14000|M|0||
+2025-11-03|DQnK0dOgHJ0|96700|M|0||
+2025-11-03|DQlFccSACxH|7116|E|1||
+2025-11-05|DQsU-RPAMP8|343000|M|0||
+2025-11-05|DQqVI4zgHjS|194000|T|8||
+2025-11-06|DQu4y_EgF-6|8776|M|0||
+2025-11-07|DQxWDMuAMXg|10200|M|0||
+2025-11-08|DQz9HIoADci|8338|T|8||
+2025-11-09|DQ2iG7JgGgQ|28700|T|14||
+2025-11-11|DQ706ragCPf|13900|M|0||
+2025-11-11|DQ5qqxxAIvI|8873|E|1||
+2025-11-12|DQ-XFvKAEgS|10100|M|0||
+2025-11-13|DRA-WKkAI2-|58000|T|88||
+2025-11-15|DRGCtyLAFnx|14400|M|0||
+2025-11-15|DRDpy-hgNJL|1500000|M|0||
+2025-11-17|DRLTLSXAPtP|10700|M|0||
+2025-11-17|DRJBBMqgL_I|1100000|T|14||
+2025-11-19|DRQQV3xgIK_|597000|E|0||
+2025-11-19|DRN7WPkgJBu|1300000|M|0||
+2025-11-20|DRS6V1OgAkw|57100|M|0||
+2025-11-22|DRVt7LTgFt1|1300000|M|0||
+2025-11-23|DRav9IugPDi|39900|P|4||
+2025-11-23|DRYqBlEgMIA|44800|M|2||
+2025-11-24|DRdO3MHgAJy|64500|T|14||
+2025-11-26|DRghvaggDU6|29300|P|c||
+2025-11-27|DRi1_QIAMwi|34800|M|0||
+2025-11-28|DRlhsJZACV9|246000|P|c||
+2025-11-29|DRn6usSgOgd|168000|E|1||
+2025-11-30|DRq3yE9gHsk|33300|P|4||
+2025-12-01|DRtJkn8gMFd|4700000|M|0||
+2025-12-02|DRxzrsjAIDv|16800|M|0||
+2025-12-02|DRv6DB5AEG_|195000|M|0||
+2025-12-03|DR0gKueAHVa|16000|P|4||
+2025-12-04|DR1BVsGgPb-|14600|M|0||
+2025-12-06|DR6CQlugCsE|32700|P|c||
+2025-12-07|DR83kTXgP22|429000|P|4||
+2025-12-08|DR_WC0nAM1Q|33300|S|3o||Mom I made it… I can finally take care of you Even tho we made $6k I don’t feel any better or any different All I…
+2025-12-09|DSCCANzABuW|57700|P|4||
+2025-12-10|DSElbT1AEyl|32600|O|5g||In the last 2 days I made $10k with my friend offering our coaching program It’s been AMAZING, but I’ve also been…
+2025-12-12|DSJ0IIeAL-5|19500|P|4||
+2025-12-14|DSOVr0kgMKL|21700|P|4||
+2025-12-15|DSROagaAOls|19000|M|0||
+2025-12-16|DST7zMigHaS|319000|P|4||
+2025-12-17|DSWb1oIAMZx|14100|M|0||
+2025-12-18|DSY_ghagOq3|11000|T|8||
+2025-12-19|DSbd6K_AGEA|14200|S|3k||Day 3 Project $100k in my bank Today was my first day back to the gym in over a week, and coincidentally it’s also…
+2025-12-20|DSfyFqSEtL4|41600|L|w||
+
+2025-12-20|DSeeiL6ABWv|11100|S|3o||Day 4 Trying to make my first $100k I used to meticulously plan out my 24 hour days on Google Calendar, down to…
+2025-12-21|DSg8qhRgASK|14400|S|3u||Day 5 trying to make my first $100k Perfect is the ENEMY of good I tried to apply EVERYTHING I’ve learned about…
+2025-12-22|DSjN8PEAO9w|62000|M|0||
+2025-12-23|DSmRQftABsM|10500|M|0||
+2025-12-24|DSomVN4gAKB|14500|S|3o||Day 8 trying to make my first $100k to retire my parents and girlfriend I honestly haven’t been this happy in a…
+2025-12-25|DSqwgcvgEoc|96400|S|3w||Let’s build our dream life together 💪 Day 9 of trying to make my first $100k to retire my parents and girlfriend
+2025-12-28|DS0vp0GAH3F|17300|S|3o||Anyways this is day 11 of trying to make my first $100k, lets do it together, I’ll see you tomorrow 💪
+2025-12-28|DSy4zWhAB0B|46400|P|e||
+2025-12-29|DS1eULEgKGZ|11000|S|3q||Day 11 trying to make my first $100k This is the first time I’ve ever just plopped a camera down and spoke to it…
+2025-12-30|DS4KxAIALVf|14000|S|3o||Day 12 trying to make my first $100k to retire my parents and gf This brought me so much peace Being “lazy” will…
+2025-12-31|DS64tzIgHfE|9782|M|0||
+2026-01-01|DS9T0uGgLsM|63300|C|1m|SAUCE|
+2026-01-03|DTCPMxKAHam|9438|S|3o||Day 15 trying to make my first $100k to retire my parents and girlfriend I’ll see you tomorrow 💪💛
+2026-01-05|DTHHjOngHaF|7853|S|3q||Day 16 trying to make my first $100k to retire my parents and gf Productivity dysmorphia
+2026-01-06|DTJ2nPSAAlx|9016|S|3o||Day 17 trying to make my first $100k to retire my parents and girlfriend It will get better
+2026-01-07|DTMczmrgM-V|9254|M|0||
+2026-01-08|DTO6oh3gHrU|6825|M|0||Day 19 road to my first $100k Look for the colors that you want to paint yourself with.
+2026-01-09|DTRfAqdAGgh|8172|P|4||Day 20 road to my first $100k to retire my parents and gf I’m so frickin tired man gn 😴
+2026-01-11|DTWb5e0gCXV|12600|M|0||
+2026-01-12|DTbaPGOgBM3|13600|M|0||
+2026-01-12|DTZLFeOgFxz|7211|S|3o||Day 21 road to making my first $100k to retire my parents and gf Busyness as a productivity Sometimes the best…
+2026-01-14|DTfr3Z3gLum|105000|E|0||
+2026-01-14|DTeMLI_AK3t|13300|M|1||
+2026-01-15|DTg_UzeAIgy|8436|M|0||Day 24 road to my first $100k $12.6k/$100k
+2026-01-16|DTjqP_SALG5|9928|M|0||
+2026-01-18|DTqWaPJgLKW|25100|M|0||
+2026-01-19|DTtOGjykr95|10600|O|5i||This is how money will buy happiness Day 1 growing my content coaching business until I make $25k
+2026-01-21|DTwkS45AAeD|115000|M|0||
+2026-01-22|DTzKRDAALEu|2900000|S|3o||So at my lowest point, I started doing things for myself I started making content again like I did when I was 12…
+2026-01-23|DT13HIRAL79|10900|O|1w||
+2026-01-27|DUACoJOjYtl|16900|P|c||
+2026-01-28|DUCmXkSgGLu|5513|T|8||
+2026-01-29|DUE0YclgA9w|5851|M|0||
+2026-01-30|DUHtz3ggD2n|10800|M|0||
+2026-01-31|DUKb0pogObo|13900|E|0||
+2026-02-01|DUNFha-ADvw|31200|M|0||
+2026-02-03|DUR4OHHgOtl|7289|M|0||
+2026-02-05|DUXNadzAAzW|5884|M|0||
+2026-02-06|DUZqRkMgPnU|6004|M|0||
+2026-02-08|DUeuCtDgPqd|5980|M|0||
+2026-02-10|DUj0FHBgKqU|8785|M|0||
+2026-02-13|DUrwsacgGEQ|6923|M|0||
+2026-02-14|DUuX7uFAB7b|9599|S|3k||How is this my life 😭 I genuinely LOVE meeting with my students so much Catching up and genuinely being helpful…
+2026-02-16|DUzO_YfAIpT|9267|M|0||
+2026-02-17|DU18QmGAGMu|15200|M|0||
+2026-02-18|DU4eAP6AJXO|7137|M|0||
+2026-02-19|DU7EZi8AJHk|105000|M|0||
+2026-02-21|DVB-UgQgPQ9|44700|M|0||
+2026-02-26|DVNLT_AAHRN|6841|M|0||
+2026-02-27|DVPh8ovgEz4|14700|T|8||
+2026-02-28|DVSD9HNgLfM|10200|T|8||
+2026-03-01|DVWg1LEAJ9c|1500000|P|4||
+2026-03-04|DVeRq6GgH5j|5602|M|0||
+2026-03-04|DVcmwrLgH4L|5630|M|0||
+2026-03-06|DVjtWOVCfM8|8261|S|3o||I technically made $12k in 3 days, but it also took 4 months of grinding to get to those 3 days
+2026-03-06|DVjYV5JgMMc|5121|M|0||
+2026-03-06|DVhoVZcAFFu|7867|T|8||
+2026-03-07|DVmWBA4AJBG|492000|M|0||
+2026-03-07|DVkK62agNzp|6346|E|1||
+2026-03-08|DVpBlNzAHSx|14200|T|8||
+2026-03-09|DVrIahsAPKN|4868|M|0||
+2026-03-10|DVtJ-N5DQNe|6296|L|w||
+2026-03-13|DV1j1FsCUUG|43200|M|0||
+2026-03-13|DVzqhDRAF0p|5925|M|0||
+2026-03-14|DV376MUgG6U|6128|M|0||
+2026-03-17|DV_uugrgHUN|12300|M|0||
+2026-03-18|DWAuHB4gGWB|29100|C|1m|UGC|
+2026-03-19|DWDEqPcAMOs|31100|M|0||
+2026-03-21|DWIRqGtAMJY|7519|E|0||
+2026-03-23|DWPf9JzEggS|11800|O|2g|STRATEGY|
+2026-03-23|DWNdFwmgLwp|286000|C|1m|UGC|
+2026-03-25|DWUuXhbgJ9q|7869|C|g|WATER|
+2026-03-26|DWVhjDlEdZU|11900|C|1c|READY|
+2026-03-27|DWXmZ_-gGeu|23700|P|c||
+2026-03-29|DWfGUCwgF3J|8570|M|0||
+2026-03-29|DWeFn5nACHQ|10100|M|0||
+2026-04-04|DWtjK-1AN6h|8308|P|4||As an overthinker, this advice has changed my life 👇 When I went $3k in debt to buy a course, my gf crashed out…
+2026-04-04|DWsGjC0ABP4|6256|C|1c|VIRAL|
+2026-04-06|DWxhOr2gOkU|313000|M|0||
+2026-04-07|DWz2cJZgDBK|144000|C|1m|HOOKS|
+2026-04-08|DW2vJG6AP4Y|6761|M|0||
+2026-04-10|DW7vbr3AMmW|51900|C|1k|VIEWER|
+2026-04-11|DW-HI3whuaM|6808|C|1c|FIRST|
+2026-04-13|DXDUNhFAEKj|10200|C|1m|SECOND|
+2026-04-14|DXGC4RtAHv1|148000|S|3o||I am truly blessed 🙏👇 Its so easy to glaze myself and talk about how all my “hard work” has been responsible for…
+2026-04-14|DXHqyUNgJNz|12200|C|1c|ADVANTAGE|
+2026-04-14|DXGIrXxgOv0|20800|P|4||
+2026-04-16|DXNGgwNCS8m|23400|L|w||
+2026-04-16|DXLVajMgPYr|7256|M|0||
+2026-04-18|DXSk8v-gB1Q|13100|L|y||
+2026-04-18|DXQhiiIAGiM|9066|M|2||
+2026-04-19|DXU-zmjAMhE|20900|E|1||
+2026-04-21|DXaVY2mAKK4|242000|E|1||
+2026-04-21|DXYA3MOgKej|11600|C|1k|HOOKS|
+2026-04-22|DXcG2d9AFt_|21200|C|g|SOUND|
+2026-04-27|DXn1EnPjZUF|58300|M|0||
+2026-04-29|DXso0k0gNS-|77800|C|1c|CHECKLIST|
+2026-04-30|DXvMh_YAJsj|964000|C|1k|HOOKS|
+2026-05-04|DX7FrxJAg-1|16600|M|0||
+2026-05-05|DX8NJA3gBQ2|2400000|M|0||
+2026-05-07|DYBTyFbg5He|14100|M|0||
+2026-05-10|DYJD_0ygVhn|167000|M|2||
+2026-05-12|DYOP_hWgPIg|7241|M|0||
+2026-05-13|DYQxauwAwxg|7484|P|4||
+2026-05-15|DYV0UDHArvO|18500|T|8||
+2026-05-16|DYYqtHdgGgL|8834|M|0||
+2026-05-17|DYbSrqIgO9W|8774|M|0||
+2026-05-18|DYfds_tJSAi|7916|M|74||
+2026-05-19|DYiR1zSvsji|12700|T|8||
+2026-05-21|DYlYAvfgYmU|32200|M|0||
+2026-05-23|DYsG1FBgIKe|52300|C|1k|CHECKLIST|
+2026-05-26|DY0DIrKJB8q|14500|T|8||
+2026-05-29|DY5-fzJgZ-B|334000|S|3k||In fact, it was in almost every way sub-optimal LOL But I still made $50k off of it
+2026-05-29|DY563ESg6I9|111000|M|0||
+2026-06-02|DZEPdnPAChx|77300|T|8||
+2026-06-03|DZG3RX1gy9Q|114000|E|0||
+2026-06-05|DZL5sk2NbZh|18600|M|0||
+2026-06-06|DZOgM--g_e8|7971|M|0||
+2026-06-10|DZYxqPUAe8W|11200|T|8||
+2026-06-11|DZddMamJYSq|7375|E|0||
+
+2026-06-16|DZoQ7l0gbzQ|20300|T|14||
+2026-06-18|DZvPbqopOBq|13200|P|4||
+2026-06-24|DZ_KYtJgnHx|11400|M|0||
+2026-06-24|DZ8vgU3RdLE|10300|M|0||
+2026-06-26|DaENeI3JJHf|3900000|M|0||
+2026-06-27|DaG5_sogzE3|15300|T|8||
+2026-07-01|DaO3wImAVv3|17200|T|8||
+2026-07-03|DaUMv5-At3J|11100|M|0||
+2026-07-05|DaZMT2mAz8t|13200|T|8||
+2026-07-09|DajtC_ogOwq|49200|T|8||
+2026-07-12|DarS1TMg-Kx|11200|C|o|PACKAGE|
+2026-07-13|DavgalGpXkE|760000|M|0||
+2026-07-15|Day_3JvAdqh|205000|C|1k|HOOKS|
+2026-07-16|Da1e202gBsi|6859|M|0||
+2026-07-21|DbCTQ7kAG9y|11200|M|0||
+2026-07-22|DbE3YUJAeWm|7852|S|3s||This is the video that made me $100k… I hope this is proof to you that you don’t need the right strategy, you…
+2026-07-24|DbKE5nVACtc|77800|C|1k|STANLEY|
+2026-07-25|DbMrmvKgj-I|8648|M|0||
+2026-07-26|DbPQIChgVE2|10500|T|a||
+2026-07-29|DbW78-tA5ke|8288|T|16||
+2026-07-30|DbZuEySAQlX|52400|M|0||
+2026-07-30|DbZiLEkg2Hu|21600|M|0||
+2026-07-31|DbcQcSnAsYb|15600|T|8||
+2026-08-02|DbjnhvOAhg-|11000|S|3k||Today I’m somehow a full time creator and I’ve made over $100k from this brand, like wtf Just get started
+2026-08-02|DbhNuu2AEQp|7429|M|0||
+2026-08-04|DboWLb1JczL|2300000|T|8||
+2026-08-04|DbmjApugqIX|10300|O|94||
+2026-08-06|Dbrj18NAIwP|10300|E|1||
+2026-08-08|DbwrZzBg-r0|2000000|C|g|BACKGROUND|
+2026-08-10|Db1-1diAsyB|9157|S|4g||That’s why I don’t have a generic course, I’m making it my mission to ungatekeep everything I’ve learned about…
+2026-08-11|Db4leGugDvd|8480|M|0||
+2026-08-15|DcCxuswxhPJ|25800|C|1k|HOOKS|
+2026-08-18|DcKnP_dAzj8|25000|C|1c|CHECKLIST|
+2026-08-23|DcXYlsxgogP|13800|T|8||
+2026-08-25|DccfAqegysL|332000|P|1a||
+2026-08-27|Dchxey3gHvP|329000|C|1e|FORMATS|
+2026-08-31|Dcr3PK8gpLs|12600|T|8||
+2026-09-01|DcudMqvgYQy|9023|C|1c|VIEWER|
+2026-09-02|Dcxa1IDAfZp|12500|E|1||
+2026-09-03|Dczr8MGgHeo|1100000|C|1k|HOOKS|
+2026-09-04|Dc2ifVnAT4v|12700|S|3s||Don’t leave views on the table) I’ve been able to make over $150k in probably THE most saturated niche on…
+2026-09-05|Dc5BvHtg1aa|10000|S|3s||I’ve worked with creators with over 500k followers completely unable to monetize because they’re missing middle of…
+2026-09-07|Dc98A0BgRRj|19200|P|4||
+2026-09-09|DdDK0b5gzI1|9724|T|14||
+2026-09-10|DdF2o8ogKCR|26700|M|0||
+2026-09-11|DdIW0DpABTa|19400|S|3k||I made my first $100k online with less than 30k followers Lemme put u on some secret sauce I paid to learn 😗😗 If…
+2026-09-12|DdKxsBhAc1Y|17100|E|1||
+2026-09-15|DdSwU4MReKj|32900|M|0||
+2026-09-17|DdX7Y17RunI|18100|M|0||
+2026-09-18|DdakHWSg2vJ|1300000|C|1e|FORMATS|
+2026-09-21|Ddh75MJgS1b|639000|S|3k||$40k across my 3 income streams at 20 (Honorable mention I made like $55 from my investments LOL) But yeah big…
+2026-09-23|DdnQC7HgPAa|419000|M|0||
+2026-09-26|Dduwd59Aub8|211000|S|3s||The Overprepared Underachiever (me fr 🙏😭) Ironically, I turned content into my full time job AFTER I started…
+2026-09-28|Ddz2Z9qgyLb|21000|M|0||
+2026-09-29|Dd2dgNpgxW8|801000|M|0||
+2026-10-01|Dd77CVNRRc2|18200|C|1e|FORMATS|
+2026-10-02|Dd-ca8nAzzH|18800|M|1||
+2026-10-03|DeBA2MRsGJw|15000|L|w||
+2026-10-05|DeGCuUYAp0R|16000|P|c||
+2026-10-08|DeN0uORA7ul|20100|T|16||
+2026-10-12|DeYSpz1Ay4C|179000|T|8||
+2026-10-16|DeinJjvgbDC|29300|M|0||
+2026-10-18|DepffT_pYIJ|36600|M|0||
+2026-10-21|DevZn_8gp3F|30500|E|0||
+2026-10-24|De3LDLmMz9c|179000|M|0||
+2026-10-27|De_FLtbNIEV|28800|T|8||
+2026-10-29|DfEHONSg9x2|30500|M|0||
+2026-10-30|DfGts2IACpQ|30400|C|1d|GEAR|
+2026-11-01|DfNiO9wpdqm|787000|M|0||
+2026-11-01|DfM5h_xtuKw|178000|M|0||
+2026-11-01|DfLnJ93A15Z|28500|T|14||
+2026-11-02|DfOWcuzgVEs|59700|T|a||
+2026-11-03|DfQ6iDWgru4|695000|M|0||
+2026-11-03|DfSRZTJpYa1|97200|M|0||
+2026-11-04|DfVUeW5ytMF|183000|M|0||
+2026-11-05|DfWKbhmA4Rg|38000|T|8||
+2026-11-08|Dfd6twMAz0l|207000|M|0||
+2026-11-10|Dfi9pq2gnWb|52700|M|2||
+2026-11-11|DflY5QTg7LW|900000|M|0||
+2026-11-11|DflQ3eRAKCE|120000|L|y||
+2026-11-14|DftMcLbAgSx|253000|M|0||
+2026-11-16|DfyTiUNgoUC|266000|C|1m|BREAKDOWN|
+2026-11-18|Df5VKkiSy-B|319000|M|0||
+2026-11-18|Df3nW2KgD4E|45000|C|1m|BREAKDOWN|
+2026-11-19|Df5ynhrAs8w|424000|M|0||
+2026-11-20|Df8daXiA2KN|83900|M|0||
+2026-11-21|Df_g6IfANVA|65900|C|1k|BREAKDOWN|
+2026-11-23|DgEg_MBgE8A|38600|S|3s||Actual breakdown of Benjamin’s made 👇🫪 $2.8k from the old business $4.3k from my Airbnb (we BARELY profited this…
+2026-11-24|DgIkSs5giDK|289000|M|0||
+2026-11-25|DgJpSjSADFl|36200|C|1l|BREAKDOWN|
+2026-11-27|DgO-P3kg3yf|1400000|M|2||
+2026-11-28|DgRaD9fACN0|54800|M|0||
+2026-11-29|DgVkhIfSgQ4|234000|M|0||
+2026-11-29|DgUAaBLAIan|57400|C|1o|BREAKDOWN|
+2026-12-03|DgeWICzsQi4|60900|C|1m|GROW|
+2026-12-04|Dgg0FIltPoV|158000|T|a||
+2026-12-05|Dgjbam9AvWR|66700|T|8||
+2026-12-08|Dgsp0Byyujo|75700|O|3g|JOIN|I wanted to prove that you don’t need a $5,000 course just to go viral, it’s as easy as spotting the current patterns
+2026-12-09|Dgvr-qnAveg|117000|P|4||1 year later… I was $17k in debt from courses, ad spend, and an Airbnb I was running 😭 But she still believed in me
+2026-12-11|Dgy57tRgj0H|185000|O|3g|JOIN|
+2026-12-13|Dg5kk-QydLv|101000|O|2w||
+`;
+var rows=RAW.split('\n').map(function(s){
+  s=s.trim(); if(!s) return null;
+  var p=s.split('|'); if(p.length<7) return null;
+  var mask=parseInt(p[4]||'0',36)||0;
+  var h=[]; for(var i=0;i<9;i++){ if(mask&(1<<i)) h.push(i+1); }
+  var sum=0; h.forEach(function(n){ sum+=W[n-1]; });
+  return {d:p[0],c:p[1],v:+p[2]||0,a:p[3],h:h,sc:Math.round(sum/9*100),kw:p[5]||'',m:p[6]||''};
+}).filter(Boolean);
+function fmtV(n){
+  if(n>=1000000) return (n/1000000).toFixed(1).replace(/\.0$/,'')+'M';
+  if(n>=1000) return Math.round(n/1000)+'k';
+  return String(n);
+}
+function moveOf(r){
+  var k=r.kw?'“'+r.kw+'”':'';
+  if(r.a==='T') return 'Do: teach one tactic they can copy today — the hook, the format, the why.';
+  if(r.a==='P') return 'Do: tell the story, then land the lesson.';
+  if(r.a==='M') return 'Do: post the position or the mood. No ask.';
+  if(r.a==='S') return 'Do: show the number, then the lesson behind it.';
+  if(r.a==='E') return 'Do: ask one question that is easy to answer.';
+  if(r.a==='C') return k?'Do: ask for '+k+' in the caption; send the asset in the DMs.':'Do: ask for one word in the caption; send the asset in the DMs.';
+  if(r.a==='L') return 'Do: give the magnet free — by DM or link — and collect the email.';
+  if(r.a==='O') return k?'Do: open the doors, name the deadline; '+k+' is the entry word.':'Do: open the doors, name the deadline, close the day.';
+  return 'Do: post it.';
+}
+var list=document.getElementById('lib'), chips=document.getElementById('chips'), q=document.getElementById('q'), count=document.getElementById('count');
+var filter='all', query='';
+function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined&&txt!==null) e.textContent=txt; return e; }
+function match(r){
+  if(filter==='kw'&&!r.kw) return false;
+  if(filter==='offer'&&r.a!=='O') return false;
+  if(filter==='money'&&!r.m) return false;
+  if(filter==='big'&&r.v<1000000) return false;
+  if(query){
+    var s=(r.d+' '+r.c+' '+(r.kw||'')+' '+(r.m||'')+' '+(ROLES[r.a]||'')).toLowerCase();
+    if(s.indexOf(query)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var frag=document.createDocumentFragment(), n=0;
+  for(var i=rows.length-1;i>=0;i--){
+    var r=rows[i]; if(!match(r)) continue; n++;
+    var li=el('li','rc');
+    var top=el('div','rc-top');
+    var tm=el('time','',r.d); tm.setAttribute('datetime',r.d); top.appendChild(tm);
+    top.appendChild(el('span','rc-v',fmtV(r.v)+' views'));
+    top.appendChild(el('span','rc-role'+(r.a==='O'?' o':''),ROLES[r.a]||''));
+    top.appendChild(el('span','rc-score',r.h.length+'/9 · '+r.sc+'%'));
+    li.appendChild(top);
+    li.appendChild(el('p','rc-act',moveOf(r)));
+    if(r.m) li.appendChild(el('p','rc-money','“'+r.m+'”'));
+    var foot=el('div','rc-foot');
+    if(r.kw) foot.appendChild(el('span','rc-kw','Keyword · '+r.kw));
+    if(r.h.length) foot.appendChild(el('span','rc-chk','Checks '+r.h.join(' · ')));
+    var a=el('a','rc-src','Open reel'); a.href='https://www.instagram.com/reel/'+r.c+'/'; a.target='_blank'; a.rel='noopener';
+    foot.appendChild(a);
+    li.appendChild(foot);
+    frag.appendChild(li);
+  }
+  list.textContent=''; list.appendChild(frag);
+  count.textContent=(n===rows.length)?('Showing all '+rows.length+' reels, newest first.'):('Showing '+n+' of '+rows.length+' reels.');
+}
+if(chips){
+  chips.addEventListener('click',function(ev){
+    var b=ev.target; while(b&&b!==chips&&b.tagName!=='BUTTON') b=b.parentNode;
+    if(!b||b===chips) return;
+    filter=b.getAttribute('data-f')||'all';
+    var bs=chips.querySelectorAll('button');
+    for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i]===b);
+    render();
+  });
+}
+if(q){ q.addEventListener('input',function(){ query=(q.value||'').trim().toLowerCase(); render(); }); }
+var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
+var secs=tabs.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+function spy(){
+  var cur=0;
+  for(var i=0;i<secs.length;i++){ if(secs[i]&&secs[i].getBoundingClientRect().top<140) cur=i; }
+  for(var j=0;j<tabs.length;j++) tabs[j].classList.toggle('on',j===cur);
+}
+function buildCal(){
+  var tb=document.getElementById('cal'); if(!tb) return;
+  var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  function byV(a,b){ return b.v-a.v; }
+  var proof=rows.filter(function(r){ return r.a==='T'; }).sort(byV);
+  var keys=rows.filter(function(r){ return r.kw; }).sort(byV);
+  var story=rows.filter(function(r){ return r.a==='P'; }).sort(byV);
+  if(!proof.length||!keys.length||!story.length) return;
+  var frag=document.createDocumentFragment();
+  for(var w=0;w<4;w++){
+    var lw=(w===3);
+    var hr=el('tr','cal-w'+(lw?' lw':''));
+    var hc=el('td','','Week '+(w+1)+(lw?' — launch week':''));
+    hc.colSpan=3;
+    hr.appendChild(hc); frag.appendChild(hr);
+    for(var d=0;d<7;d++){
+      var tr=el('tr',lw?'lwrow':'');
+      tr.appendChild(el('td','cday',DAYS[d]));
+      var m,label;
+      if(d<5){ m=proof[(w*5+d)%proof.length]; label='Proof reel'; }
+      else if(d===5){ m=keys[w%keys.length]; label='Keyword reel'; }
+      else { m=story[w%story.length]; label='Personal story'; }
+      tr.appendChild(el('td','cslot',label));
+      var cm=el('td','cmodel');
+      var a=el('a','',m.c);
+      a.href='https://www.instagram.com/reel/'+m.c+'/'; a.target='_blank'; a.rel='noopener';
+      cm.appendChild(a);
+      cm.appendChild(el('span','',fmtV(m.v)+' views'+(m.kw?' · '+m.kw:'')));
+      tr.appendChild(cm);
+      frag.appendChild(tr);
+    }
+  }
+  tb.textContent=''; tb.appendChild(frag);
+}
+function initScorer(){
+  var ul=document.getElementById('scList'); if(!ul) return;
+  var SC=[['Hook in the first line',0.75],['Format named',0.6],['Personal story',0.5],['Tactical value',0.7],['Keyword CTA',0.9],['Lead magnet',0.8],['Paid offer',0.55],['Income / social proof',0.5],['DM / link CTA',0.85]];
+  var boxes=[];
+  SC.forEach(function(c,i){
+    var li=el('li','');
+    var lb=el('label','scl');
+    var cb=el('input',''); cb.type='checkbox'; cb.setAttribute('data-i',String(i));
+    lb.appendChild(cb);
+    lb.appendChild(el('span','sc-no',String(i+1)));
+    lb.appendChild(el('span','sc-name',c[0]));
+    lb.appendChild(el('span','sc-wt',String(c[1])));
+    li.appendChild(lb); ul.appendChild(li); boxes.push(cb);
+  });
+  var out=document.getElementById('scScore'), pct=document.getElementById('scPct'), nx=document.getElementById('scNext');
+  function calc(){
+    var sum=0, hit=0, best=-1, bi=-1;
+    for(var i=0;i<9;i++){ if(boxes[i].checked){ sum+=SC[i][1]; hit++; } }
+    for(var j=0;j<9;j++){ if(!boxes[j].checked && SC[j][1]>best){ best=SC[j][1]; bi=j; } }
+    out.textContent=hit+'/9';
+    pct.textContent=' · '+Math.round(sum/9*100)+'%';
+    if(bi<0){ nx.textContent='All nine are ticked — nothing left to raise.'; return; }
+    nx.textContent='The single tick that would raise it most: '+(bi+1)+' · '+SC[bi][0]+' — the score goes to '+Math.round((sum+SC[bi][1])/9*100)+'%.';
+  }
+  boxes.forEach(function(b){ b.addEventListener('change',calc); });
+  calc();
+}
+window.addEventListener('scroll',spy,{passive:true});
+window.addEventListener('resize',spy);
+spy();
+render();
+buildCal();
+initScorer();
+})();
+</script>
+</body>
+</html>
