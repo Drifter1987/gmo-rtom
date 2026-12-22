@@ -190,26 +190,55 @@ h3{font-size:17px;line-height:1.35;margin:0 0 6px}
 .dmb:active{background:var(--green);border-color:var(--green)}
 .rc-save{appearance:none;-webkit-appearance:none;border:1px solid var(--ink);background:var(--card);color:var(--ink);font:600 12px/1 var(--sans);padding:6px 9px;border-radius:0;cursor:pointer}
 .rc-save[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pbar{background:var(--ink);color:var(--paper);padding:10px 0 12px}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 0 8px}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--paper);font:600 12.5px/1 var(--sans);padding:8px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.cat.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.prow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pchip{flex:0 0 auto;border:1px solid rgba(255,255,255,.5);background:transparent;color:var(--paper);font:600 12.5px/1 var(--sans);padding:8px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.pchip.on{background:var(--green);border-color:var(--green);color:#fff}
+.pmeta{margin:8px 0 0;font-size:12px;line-height:1.4;color:rgba(255,255,255,.75)}
+.pmeta a{color:var(--paper)}
+.pnote{margin:8px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.85)}
+.pnote a{color:var(--paper)}
+.stm{border-top:1px solid var(--rule);padding:12px 0 6px}
+.stm h4{margin:0 0 6px;font-size:15px}
+.sfields{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 8px}
+.sfields label{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.sfields input,.sfields select{width:100%;padding:6px 5px;border:1px solid var(--rule);background:var(--paper);font:13px var(--sans);border-radius:0;-webkit-appearance:none;appearance:none;color:var(--ink)}
+@media(max-width:520px){.sfields{grid-template-columns:repeat(2,1fr)}}
+.empty{border:1px solid var(--ink);padding:16px 16px 14px;background:var(--card);margin:18px 0}
 @media(max-width:480px){.bgrid{grid-template-columns:1fr}}
 @media print{.tabs{display:none}body{background:#fff}.chips,.search{display:none}}
 </style>
 <header class="mast wrap">
-<div class="mast-meta"><span><b>Master playbook</b></span><span>Scraped from the public reels tab</span></div>
-<h1>The Comment Engine</h1>
-<p class="deck">How one creator turns 341 free reels into a 14,000-person list, a five-day launch, and income claims that climb — and the eight steps to run the same machine.</p>
-<div class="facts">
+<div class="mast-meta"><span><b>Master playbook</b></span><span id="sMeta">Scraped from the public reels tab</span></div>
+<h1 id="sTitle">The Comment Engine</h1>
+<p class="deck" id="sDeck">How one creator turns 341 free reels into a 14,000-person list, a five-day launch, and income claims that climb — and the eight steps to run the same machine.</p>
+<div class="facts" id="sFacts">
 <div><b>341</b><span>reels, 20 Aug 2025 to 13 Dec 2026</span></div>
 <div><b>52.7M</b><span>views across them</span></div>
 <div><b>38</b><span>reels ask for a comment keyword</span></div>
 <div><b>14</b><span>reels over 1M views</span></div>
 </div>
 </header>
+<div class="pbar" id="pbar">
+<div class="wrap">
+<div class="cats" id="cats" role="group" aria-label="Categories"></div>
+<div class="prow">
+<div class="pchips" id="pchips" role="group" aria-label="Profiles"></div>
+</div>
+<p class="pmeta" id="pmeta"></p>
+<p class="pnote" id="pnote" hidden></p>
+</div>
+</div>
 <nav class="tabs" aria-label="Sections">
 <div class="tabs-in wrap">
 <a class="tab on" href="#playbook">Playbook</a>
 <a class="tab" href="#engine">Engine</a>
 <a class="tab" href="#income">Income</a>
-<a class="tab" href="#library">Reel library</a>
+<a class="tab" href="#library" id="tLib">Reel library</a>
 <a class="tab" href="#method">Method</a>
 </div>
 </nav>
@@ -218,9 +247,9 @@ h3{font-size:17px;line-height:1.35;margin:0 0 6px}
 <section id="playbook" class="sec wrap">
 <header class="shead">
 <h2>Playbook</h2>
-<p class="lede">The business the captions describe, in the order it runs. Each step says what to do and links the reel that proves it. The engine tab carries the numbers; the income tab carries the claims.</p>
+<p class="lede" id="sPbLede">The business the captions describe, in the order it runs. Each step says what to do and links the reel that proves it. The engine tab carries the numbers; the income tab carries the claims.</p>
 </header>
-<ol class="moves">
+<ol class="moves" id="sMoves">
 <li class="move">
 <h3>Name the person and the promise.</h3>
 <p>The bio says it in four words: “Making content strategy simple.” The paid product is Creator Breakdowns — breakdowns of viral creators, sold to the creators he cannot take 1:1 (ten a month).</p>
@@ -270,9 +299,9 @@ h3{font-size:17px;line-height:1.35;margin:0 0 6px}
 <p class="ev">Proof: <a href="https://www.instagram.com/reel/DgEg_MBgE8A/">DgEg_MBgE8A</a>.</p>
 </li>
 </ol>
-<p class="lede" style="margin-top:18px">The end state: the 1:1 sells the slots (ten a month); Creator Breakdowns sells the system to everyone else. The waitlist runs on one DM — “Dm me ‘waitlist’ if you want to be considered for the 1:1 program” (<a href="https://www.instagram.com/reel/DbmjApugqIX/">DbmjApugqIX</a>).</p>
-<h3 class="sub3" id="calendar">The four-week calendar</h3>
-<p class="subnote">Built from the playbook: five proof reels, one keyword reel and one personal story every week. Week 4 is the launch week. Every slot links a reel from the library to copy.</p>
+<p class="lede" id="sEnd" style="margin-top:18px">The end state: the 1:1 sells the slots (ten a month); Creator Breakdowns sells the system to everyone else. The waitlist runs on one DM — “Dm me ‘waitlist’ if you want to be considered for the 1:1 program” (<a href="https://www.instagram.com/reel/DbmjApugqIX/">DbmjApugqIX</a>).</p>
+<h3 class="sub3" id="sCalH">The four-week calendar</h3>
+<p class="subnote" id="sCalNote">Built from the playbook: five proof reels, one keyword reel and one personal story every week. Week 4 is the launch week. Every slot links a reel from the library to copy.</p>
 <table class="tbl cal" aria-label="Four-week posting calendar">
 <tbody id="cal"></tbody>
 </table>
@@ -369,19 +398,19 @@ tick();
 <h2>The engine</h2>
 <p class="lede">Five stations, in order. The number on each is what the 341 reels put behind it.</p>
 </header>
-<ol class="loop">
+<ol class="loop" id="sLoop">
 <li><h3>Post proof</h3><p class="st">341 reels · 52.7M</p><p class="m">Teach, tell the story, take a position. 333 of the 341 carry no offer.</p></li>
 <li><h3>Ask for a word</h3><p class="st">38 reels · 22 words</p><p class="m">“Comment BREAKDOWN and I’ll send you…” One word per asset.</p></li>
 <li><h3>Send the magnet</h3><p class="st">56 captions</p><p class="m">100 hooks, 100 formats, the Notion planner, the breakdown — free, by DM.</p></li>
 <li><h3>Hold the list</h3><p class="st">14,000</p><p class="m">3,000 sign-ups in two days for the December 2026 launch.</p></li>
 <li><h3>Open and close</h3><p class="st">8 reels · 5 days</p><p class="m">Doors open to the list, then “Doors close in 10 hours.”</p></li>
 </ol>
-<p class="subnote">The loop restarts: the launch becomes content — the results and the breakdown posts — and those reels fill the next list.</p>
+<p class="subnote" id="sLoopNote">The loop restarts: the launch becomes content — the results and the breakdown posts — and those reels fill the next list.</p>
 <h3 class="sub3">The nine checks</h3>
-<p class="subnote">What a reel does, read from its caption. A reel’s score is the sum of the weights it earns, divided by 9. The weights are my judgement, not Instagram data.</p>
+<p class="subnote" id="sChexNote">What a reel does, read from its caption. A reel’s score is the sum of the weights it earns, divided by 9. The weights are my judgement, not Instagram data.</p>
 <table class="tbl">
 <thead><tr><th class="no">#</th><th>Check</th><th class="r">Weight</th><th>What I look for</th><th class="r">Reels</th></tr></thead>
-<tbody>
+<tbody id="sChexRows">
 <tr><td class="no">1</td><td>Hook in the first line</td><td class="r wt">0.75</td><td>A question in the first 110 characters, or a POV opening.</td><td class="r">18</td></tr>
 <tr><td class="no">2</td><td>Format named</td><td class="r wt">0.6</td><td>Trial reel, green screen, stitch, series, B-roll, format, clip.</td><td class="r">30</td></tr>
 <tr><td class="no">3</td><td>Personal story</td><td class="r wt">0.5</td><td>My mom, my girlfriend, dropout, failed, debt, fired, grew up.</td><td class="r">58</td></tr>
@@ -404,15 +433,17 @@ tick();
 </div>
 </div>
 <h3 class="sub3">What the numbers say</h3>
+<div id="sFinds">
 <div class="finding"><b>3.7×</b><p>Keyword reels pull a 51,900 median view count. The other 303 reels sit at 14,100.<small>38 keyword reels against 303 without</small></p></div>
 <div class="finding"><b>3 / 4</b><p>Three of the four largest reels — 4.7M, 3.9M and 2.4M — run none of the nine checks: no tactic named, no keyword, no DM link. The fourth, at 2.9M, is a Money story.<small>All four are listed in the library, newest first</small></p></div>
 <div class="finding"><b>7 / 14</b><p>Seven of the 14 reels over 1M are Mindset / life — six of them score zero. The three keyword reels in the club (BACKGROUND, HOOKS, FORMATS) reach 1.1M–2.0M.<small>Filter the library by 1M+</small></p></div>
 <div class="finding"><b>2.3%</b><p>Eight of the 341 reels are offer or urgency posts. The other 333 are the free engine that feeds them.<small>8 offer reels against 333 free ones</small></p></div>
-<h3 class="sub3">Role mix</h3>
-<p class="subnote">Each reel gets one role, read from its caption. The median is the middle view count for that role.</p>
+</div>
+<h3 class="sub3" id="sRolesH">Role mix</h3>
+<p class="subnote" id="sRoleNote">Each reel gets one role, read from its caption. The median is the middle view count for that role.</p>
 <table class="tbl">
 <thead><tr><th>Role</th><th class="r">Reels</th><th class="r">Median views</th><th class="r">Average views</th></tr></thead>
-<tbody>
+<tbody id="sRolesRows">
 <tr><td class="who">Mindset / life</td><td class="r">144</td><td class="r">13,900</td><td class="r">193,306</td></tr>
 <tr><td class="who">Tactical value</td><td class="r">57</td><td class="r">13,200</td><td class="r">90,442</td></tr>
 <tr><td class="who">Personal story</td><td class="r">38</td><td class="r">23,100</td><td class="r">140,485</td></tr>
@@ -428,9 +459,9 @@ tick();
 <section id="income" class="sec wrap">
 <header class="shead">
 <h2>Income</h2>
-<p class="lede">What the captions say the machine has paid — in the channel’s own words, each line linked to its reel. These are claims from the captions, not verified accounts.</p>
+<p class="lede" id="sInLede">What the captions say the machine has paid — in the channel’s own words, each line linked to its reel. These are claims from the captions, not verified accounts.</p>
 </header>
-<ol class="ladder">
+<ol class="ladder" id="sLadder">
 <li><time>3 Sep 2025</time><div><p class="amt">$10k / month</p><blockquote>“I guess $10k/month with my business, but I only kept like $4k.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DOJVg4-AP-k/">DOJVg4-AP-k</a></p></div></li>
 <li><time>8 Dec 2025</time><div><p class="amt">$6k</p><blockquote>“Even tho we made $6k I don’t feel any better or any different.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DR_WC0nAM1Q/">DR_WC0nAM1Q</a></p></div></li>
 <li><time>10 Dec 2025</time><div><p class="amt">$10k / 2 days</p><blockquote>“In the last 2 days I made $10k with my friend offering our coaching program.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/DSElbT1AEyl/">DSElbT1AEyl</a></p></div></li>
@@ -447,6 +478,7 @@ tick();
 <li><time>9 Dec 2026</time><div><p class="amt">$17k / debt</p><blockquote>“1 year later… I was $17k in debt from courses, ad spend, and an Airbnb I was running.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/Dgvr-qnAveg/">Dgvr-qnAveg</a></p></div></li>
 <li><time>13 Dec 2026</time><div><p class="amt">Closing day</p><blockquote>“Doors to Creator Breakdowns close in 10 hours.”</blockquote><p class="src"><a href="https://www.instagram.com/reel/Dg5kk-QydLv/">Dg5kk-QydLv</a></p></div></li>
 </ol>
+<div id="sSplit">
 <h3 class="sub3">November 2026, line by line</h3>
 <p class="subnote">The one month he broke down in the caption: $10.9k across four streams.</p>
 <div class="split" role="img" aria-label="November 2026: old business 2.8k, Airbnb 4.3k, consulting 3.7k, investments 0.1k">
@@ -462,22 +494,19 @@ tick();
 <tr><td class="who">Total</td><td class="r who">$10,900</td><td class="r">100%</td></tr>
 </tbody>
 </table>
-<p class="subnote">Read the ladder as the proof the offer needs, not as a forecast. The first claim lands three weeks after reel one; the $100k goal series starts in December 2025 and runs for months.</p>
-<div class="track" id="incTracker">
-<h3 class="sub3">Your income, month by month</h3>
-<p class="subnote">The same four streams as the November 2026 chart — old business, services, investments and launch. Type your own amounts; the totals come out per month and per stream. They are saved on this page, so a reload keeps them.</p>
-<div class="tscroll">
-<table class="tbl inc" id="incTable">
-<tbody id="incBody"></tbody>
-</table>
+<p class="subnote" id="sSplitNote">Read the ladder as the proof the offer needs, not as a forecast. The first claim lands three weeks after reel one; the $100k goal series starts in December 2025 and runs for months.</p>
 </div>
+<div class="track" id="incTracker">
+<h3 class="sub3">My profile — your streams, costs and income</h3>
+<p class="subnote">Your own business, followed against the profile above. Each stream carries a setup cost (charged once, in the month you pick), a monthly fee and a percent (and fixed cents) of each sale; each month gives gross, costs and net. Kept on this page, so a reload keeps them.</p>
+<div id="incBody"></div>
 </div>
 </section>
 
 <section id="library" class="sec wrap">
 <header class="shead">
-<h2>Reel library</h2>
-<p class="lede">All 341 reels, newest first. Every row carries its role, its score on the nine checks, the keyword it asks for, any money it mentions, and a link to the reel itself.</p>
+<h2 id="sLibH">Reel library</h2>
+<p class="lede" id="sLibLede">All 341 reels, newest first. Every row carries its role, its score on the nine checks, the keyword it asks for, any money it mentions, and a link to the reel itself.</p>
 </header>
 <div class="ctl">
 <label class="search"><span class="vh">Search reels</span><input id="q" type="search" placeholder="Search keyword, money, date, code" autocomplete="off"></label>
@@ -499,7 +528,7 @@ tick();
 <h2>Method</h2>
 <p class="lede">Where the numbers come from and what they mean — so the file can be checked and rebuilt.</p>
 </header>
-<div class="meth">
+<div class="meth" id="sMeth">
 <h3>What was collected</h3>
 <p>Every reel on the public reels tab of <a href="https://www.instagram.com/martinwang.mp4/reels/">instagram.com/martinwang.mp4</a> — 341 reels, 20 August 2025 to 13 December 2026. Views are the numbers on the tiles. Each caption came from Instagram’s public embed page for that reel. The profile bio and its link (joincreativemode.com) were read from the profile header.</p>
 <h3>How the dates were read</h3>
@@ -530,6 +559,7 @@ tick();
 </main>
 <footer class="wrap"><p class="foot">Built from the public reels tab of @martinwang.mp4: 341 reels, 20 Aug 2025 to 13 Dec 2026. Views are the tile counts; captions are quoted, not verified. Weights, roles and checks are my reading of the captions.</p></footer>
 
+<script src="profiles.js"></script>
 <script>
 (function(){
 'use strict';
@@ -880,21 +910,60 @@ var RAW=`
 2026-12-11|Dgy57tRgj0H|185000|O|3g|JOIN|
 2026-12-13|Dg5kk-QydLv|101000|O|2w||
 `;
-var rows=RAW.split('\n').map(function(s){
-  s=s.trim(); if(!s) return null;
-  var p=s.split('|'); if(p.length<7) return null;
-  var mask=parseInt(p[4]||'0',36)||0;
-  var h=[]; for(var i=0;i<9;i++){ if(mask&(1<<i)) h.push(i+1); }
-  var sum=0; h.forEach(function(n){ sum+=W[n-1]; });
-  return {d:p[0],c:p[1],v:+p[2]||0,a:p[3],h:h,sc:Math.round(sum/9*100),kw:p[5]||'',m:p[6]||''};
-}).filter(Boolean);
+function parseRows(txt,wt){
+  return txt.split('\n').map(function(s){
+    s=s.trim(); if(!s) return null;
+    var p=s.split('|'); if(p.length<7) return null;
+    var mask=parseInt(p[4]||'0',36)||0;
+    var h=[]; for(var i=0;i<9;i++){ if(mask&(1<<i)) h.push(i+1); }
+    var sum=0; h.forEach(function(n){ if(wt[n-1]) sum+=wt[n-1]; });
+    return {d:p[0],c:p[1],v:+p[2]||0,a:p[3],h:h,sc:Math.round(sum/9*100),kw:p[5]||'',m:p[6]||''};
+  }).filter(Boolean);
+}
+var rows=parseRows(RAW,W);
+var CATS=window.CATEGORIES||[], PROFILES=window.PROFILES||[];
+var CAT=null, PROF=null, curCat='instagram', curId='martinwang', UNIT='views';
+var SAVEDK='comment-engine-saved-v1', SK=SAVEDK, PK='comment-engine-profile-v1';
+var SNAP={}, BASE_ROLES=ROLES, BASE_ROWS=rows, BASE_W=W;
+function S(k){ return document.getElementById(k); }
+function catOf(id){ for(var ci=0;ci<CATS.length;ci++) if(CATS[ci].id===id) return CATS[ci]; return null; }
+function profOf(id){ for(var pi=0;pi<PROFILES.length;pi++) if(PROFILES[pi].id===id) return PROFILES[pi]; return null; }
+function profsIn(c){ var a=[]; for(var qi=0;qi<PROFILES.length;qi++) if(PROFILES[qi].cat===c) a.push(PROFILES[qi]); return a; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function aOf(href,txt){ return '<a href="'+esc(href)+'" target="_blank" rel="noopener">'+esc(txt)+'</a>'; }
+function itemWord(n,uc){ if(uc||UNIT==='price'){ var e=(CAT&&CAT.id==='ebooks'); return e?(n===1?'title':'titles'):(n===1?'product':'products'); } return (n===1?'reel':'reels'); }
+var LINKBASE={allbirds:'https://www.allbirds.com/products/',eagleputts:'https://eagleputts.gumroad.com/l/'};
+function linkOf(c){ var b=(PROF&&LINKBASE[PROF.id])||'https://www.instagram.com/reel/'; return b+c+(PROF&&PROF.builtin?'/':''); }
+function testItem(r,t){
+  if(t==='kw') return !!r.kw;
+  if(t==='m') return !!r.m;
+  if(t.indexOf('role:')===0) return r.a===t.slice(5);
+  if(t.indexOf('v>=')===0) return r.v>=+t.slice(3);
+  if(t.indexOf('v<')===0) return r.v<+t.slice(2);
+  return true;
+}
 function fmtV(n){
+  if(UNIT==='price'){ var r2=Math.round(n*100)/100; return '$'+(r2===Math.round(r2)?String(r2):r2.toFixed(2)); }
   if(n>=1000000) return (n/1000000).toFixed(1).replace(/\.0$/,'')+'M';
   if(n>=1000) return Math.round(n/1000)+'k';
   return String(n);
 }
 function moveOf(r){
-  var k=r.kw?'“'+r.kw+'”':'';
+  var k=r.kw?'“'+r.kw+'”':'', id=(CAT&&CAT.id)||'instagram';
+  if(id==='ebooks'){
+    if(r.a==='F') return 'Do: give the entry title free and ask for the email.';
+    if(r.a==='L') return 'Do: keep the entry title under $5 and name the format in the title.';
+    if(r.a==='M') return 'Do: price the core title under $10 and ask for the review.';
+    if(r.a==='H') return 'Do: sell the big pack over $10, never a single template.';
+    return 'Do: list it.';
+  }
+  if(UNIT==='price'){
+    if(r.a==='S') return 'Do: put a compare-at price on the product and show the old price.';
+    if(r.a==='H') return 'Do: list it at the top of the shelf and photograph it from four sides.';
+    if(r.a==='C') return 'Do: keep it in the core range, priced around the median.';
+    if(r.a==='L') return 'Do: list it at the bottom of the shelf and write the description.';
+    return 'Do: list it.';
+  }
   if(r.a==='T') return 'Do: teach one tactic they can copy today — the hook, the format, the why.';
   if(r.a==='P') return 'Do: tell the story, then land the lesson.';
   if(r.a==='M') return 'Do: post the position or the mood. No ask.';
@@ -907,12 +976,8 @@ function moveOf(r){
 }
 var list=document.getElementById('lib'), chips=document.getElementById('chips'), q=document.getElementById('q'), count=document.getElementById('count');
 var filter='all', query='';
-var SK='comment-engine-saved-v1';
-var saved={};
-try{
-  var svArr=JSON.parse(localStorage.getItem(SK)||'[]');
-  if(svArr&&svArr.length) svArr.forEach(function(c){ if(typeof c==='string') saved[c]=true; });
-}catch(e){}
+function loadSaved(){ saved={}; SK=SAVEDK+':'+curId; try{ var svArr=JSON.parse(localStorage.getItem(SK)||'[]'); if(svArr&&svArr.length) svArr.forEach(function(c){ if(typeof c==='string') saved[c]=true; }); }catch(e){} }
+loadSaved();
 function saveNow(){ var a=[]; for(var k in saved) a.push(k); try{ localStorage.setItem(SK, JSON.stringify(a)); }catch(e){} }
 function savedCount(){ var n=0; for(var k in saved) n++; return n; }
 function updateSavedChip(){ var e=document.getElementById('savedN'); if(e) e.textContent=String(savedCount()); }
@@ -925,10 +990,7 @@ function toggleSave(code, btn){
 function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined&&txt!==null) e.textContent=txt; return e; }
 function match(r){
   if(filter==='saved'&&!saved[r.c]) return false;
-  if(filter==='kw'&&!r.kw) return false;
-  if(filter==='offer'&&r.a!=='O') return false;
-  if(filter==='money'&&!r.m) return false;
-  if(filter==='big'&&r.v<1000000) return false;
+  if(filter!=='all'&&filter!=='saved'&&!testItem(r,filter)) return false;
   if(query){
     var s=(r.d+' '+r.c+' '+(r.kw||'')+' '+(r.m||'')+' '+(ROLES[r.a]||'')).toLowerCase();
     if(s.indexOf(query)<0) return false;
@@ -936,33 +998,33 @@ function match(r){
   return true;
 }
 function render(){
-  var frag=document.createDocumentFragment(), n=0;
+  var frag=document.createDocumentFragment(), n=0, iw=itemWord(rows.length);
   for(var i=rows.length-1;i>=0;i--){
     var r=rows[i]; if(!match(r)) continue; n++;
     var li=el('li','rc');
     var top=el('div','rc-top');
-    var tm=el('time','',r.d); tm.setAttribute('datetime',r.d); top.appendChild(tm);
-    top.appendChild(el('span','rc-v',fmtV(r.v)+' views'));
+    if(r.d){ var tm=el('time','',r.d); tm.setAttribute('datetime',r.d); top.appendChild(tm); }
+    top.appendChild(el('span','rc-v',fmtV(r.v)+(UNIT==='views'?' views':'')));
     top.appendChild(el('span','rc-role'+(r.a==='O'?' o':''),ROLES[r.a]||''));
     top.appendChild(el('span','rc-score',r.h.length+'/9 · '+r.sc+'%'));
     li.appendChild(top);
     li.appendChild(el('p','rc-act',moveOf(r)));
     if(r.m) li.appendChild(el('p','rc-money','“'+r.m+'”'));
     var foot=el('div','rc-foot');
-    if(r.kw) foot.appendChild(el('span','rc-kw','Keyword · '+r.kw));
+    if(r.kw) foot.appendChild(el('span','rc-kw',(UNIT==='price'?'Type · ':'Keyword · ')+r.kw));
     if(r.h.length) foot.appendChild(el('span','rc-chk','Checks '+r.h.join(' · ')));
     var sb=el('button','rc-save', saved[r.c]?'Saved':'Save');
     sb.type='button'; sb.setAttribute('aria-pressed', saved[r.c]?'true':'false');
     (function(code, b){ b.addEventListener('click', function(){ toggleSave(code, b); }); })(r.c, sb);
     foot.appendChild(sb);
-    var a=el('a','rc-src','Open reel'); a.href='https://www.instagram.com/reel/'+r.c+'/'; a.target='_blank'; a.rel='noopener';
+    var a=el('a','rc-src', UNIT==='price'?('Open '+itemWord(1,1)):'Open reel'); a.href=linkOf(r.c); a.target='_blank'; a.rel='noopener';
     foot.appendChild(a);
     li.appendChild(foot);
     frag.appendChild(li);
   }
   list.textContent=''; list.appendChild(frag);
-  if(filter==='saved'&&n===0) count.textContent='No reels saved yet — press Save on any reel.';
-  else count.textContent=(n===rows.length)?('Showing all '+rows.length+' reels, newest first.'):('Showing '+n+' of '+rows.length+' reels.');
+  if(filter==='saved'&&n===0) count.textContent='No '+iw+' saved yet — press Save on any '+itemWord(1)+'.';
+  else count.textContent=(n===rows.length)?('Showing all '+rows.length+' '+iw+', newest first.'):('Showing '+n+' of '+rows.length+' '+iw+'.');
 }
 if(chips){
   chips.addEventListener('click',function(ev){
@@ -985,31 +1047,34 @@ function spy(){
 function buildCal(){
   var tb=document.getElementById('cal'); if(!tb) return;
   var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  function byV(a,b){ return b.v-a.v; }
-  var proof=rows.filter(function(r){ return r.a==='T'; }).sort(byV);
-  var keys=rows.filter(function(r){ return r.kw; }).sort(byV);
-  var story=rows.filter(function(r){ return r.a==='P'; }).sort(byV);
-  if(!proof.length||!keys.length||!story.length) return;
+  var spec=(CAT&&CAT.cal)||[];
+  function pick(t){
+    var a=[];
+    for(var i=0;i<rows.length;i++){ var r=rows[i]; if(t==='top'||testItem(r,t)) a.push(r); }
+    a.sort(function(x,y){ return y.v-x.v; });
+    return a;
+  }
+  var pools={};
+  for(var i=0;i<spec.length;i++){ var t=spec[i][1]; if(!pools[t]) pools[t]=pick(t); }
   var frag=document.createDocumentFragment();
   for(var w=0;w<4;w++){
     var lw=(w===3);
     var hr=el('tr','cal-w'+(lw?' lw':''));
-    var hc=el('td','','Week '+(w+1)+(lw?' — launch week':''));
+    var hc=el('td','',((CAT&&CAT.calW)||'Week')+' '+(w+1)+(lw?((CAT&&CAT.calL)||' — launch week'):''));
     hc.colSpan=3;
     hr.appendChild(hc); frag.appendChild(hr);
     for(var d=0;d<7;d++){
+      var sl=spec[d]; if(!sl) continue;
+      var pool=pools[sl[1]]||[]; if(!pool.length) continue;
+      var m=pool[(w*5+d)%pool.length];
       var tr=el('tr',lw?'lwrow':'');
       tr.appendChild(el('td','cday',DAYS[d]));
-      var m,label;
-      if(d<5){ m=proof[(w*5+d)%proof.length]; label='Proof reel'; }
-      else if(d===5){ m=keys[w%keys.length]; label='Keyword reel'; }
-      else { m=story[w%story.length]; label='Personal story'; }
-      tr.appendChild(el('td','cslot',label));
+      tr.appendChild(el('td','cslot',sl[0]));
       var cm=el('td','cmodel');
       var a=el('a','',m.c);
-      a.href='https://www.instagram.com/reel/'+m.c+'/'; a.target='_blank'; a.rel='noopener';
+      a.href=linkOf(m.c); a.target='_blank'; a.rel='noopener';
       cm.appendChild(a);
-      cm.appendChild(el('span','',fmtV(m.v)+' views'+(m.kw?' · '+m.kw:'')));
+      cm.appendChild(el('span','',fmtV(m.v)+(UNIT==='views'?' views':'')+(m.kw?' · '+m.kw:'')));
       tr.appendChild(cm);
       frag.appendChild(tr);
     }
@@ -1018,7 +1083,8 @@ function buildCal(){
 }
 function initScorer(){
   var ul=document.getElementById('scList'); if(!ul) return;
-  var SC=[['Hook in the first line',0.75],['Format named',0.6],['Personal story',0.5],['Tactical value',0.7],['Keyword CTA',0.9],['Lead magnet',0.8],['Paid offer',0.55],['Income / social proof',0.5],['DM / link CTA',0.85]];
+  var SC=((PROF&&PROF.checks)||[]).map(function(c){ return [c[0],c[1]]; });
+  ul.textContent='';
   var boxes=[];
   SC.forEach(function(c,i){
     var li=el('li','');
@@ -1044,64 +1110,214 @@ function initScorer(){
   calc();
 }
 function initIncome(){
-  var tbl=document.getElementById('incTable'), tb=document.getElementById('incBody'); if(!tbl||!tb) return;
-  var K='comment-engine-income-v1';
+  var host=document.getElementById('incBody'); if(!host) return;
+  var K='comment-engine-income-v2', KOLD='comment-engine-income-v1';
   var ST=['Old business','Services','Investments','Launch'];
   var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var year=new Date().getFullYear();
-  var data={}; try{ data=JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ data={}; }
-  var thead=document.createElement('thead');
-  var hr=el('tr','');
-  hr.appendChild(el('th','','Month'));
-  ST.forEach(function(n){ hr.appendChild(el('th','r',n)); });
-  hr.appendChild(el('th','r','Total'));
-  thead.appendChild(hr);
-  tbl.insertBefore(thead,tb);
-  var fields={}, rowTot=[], sumCell=[];
-  for(var m=0;m<12;m++){
-    var tr=el('tr','');
-    tr.appendChild(el('td','mth',MN[m]+' '+year));
-    for(var s=0;s<4;s++){
-      var td=el('td','r');
-      var inp=el('input','');
-      inp.type='number'; inp.inputMode='numeric'; inp.min='0'; inp.step='1';
-      inp.setAttribute('aria-label',ST[s]+', '+MN[m]+' '+year);
-      var key=year+'-'+m+'-'+s;
-      if(data[key]) inp.value=data[key];
-      inp.setAttribute('data-k',key);
-      td.appendChild(inp); tr.appendChild(td); fields[key]=inp;
-    }
-    var rt=el('td','tot','$0'); tr.appendChild(rt); rowTot.push(rt);
-    tb.appendChild(tr);
-  }
-  var sr=el('tr','sum');
-  sr.appendChild(el('td','mth','Total'));
-  for(var s2=0;s2<4;s2++){ var c=el('td','tot','$0'); sr.appendChild(c); sumCell.push(c); }
-  var gt=el('td','tot','$0'); sr.appendChild(gt);
-  tb.appendChild(sr);
+  var data={g:{},n:{},s:{}};
+  try{ var rr=JSON.parse(localStorage.getItem(K)||'null'); if(rr&&rr.g&&rr.s) data=rr; }catch(e){}
+  if(!Object.keys(data.g).length){ try{ var old=JSON.parse(localStorage.getItem(KOLD)||'{}')||{}; for(var ok in old){ var op=ok.split('-'); if(op.length===3) data.g[ok]=+old[ok]||0; } }catch(e){} }
   function num(v){ var n=parseFloat(String(v).replace(/[^0-9.\-]/g,'')); return (isFinite(n)&&n>0)?n:0; }
-  function fmt(n){ n=Math.round(n); return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
-  function update(){
-    var col=[0,0,0,0], grand=0;
+  function fmt(n){ var neg=n<0; n=Math.abs(Math.round(n*100)/100); var s=(Math.abs(n-Math.round(n))<1e-9)?String(Math.round(n)):n.toFixed(2); s=s.replace(/\B(?=(\d{3})+(?!\d))/g,','); return (neg?'-$':'$')+s; }
+  function inp(type){ var i=el('input',''); i.type=type||'number'; i.inputMode=type==='number'?'decimal':'numeric'; if(type!=='number') i.min='0'; i.step=type==='number'?'any':'1'; return i; }
+  function fld(lbl, node){ var l=el('label',''); l.appendChild(document.createTextNode(lbl)); l.appendChild(node); return l; }
+  host.innerHTML='';
+  var blocks=[];
+  for(var s=0;s<4;s++){
+    var st=data.s[s]||{t:0,m:'',f:0,p:0,x:0};
+    var stm=el('div','stm');
+    stm.appendChild(el('h4','',ST[s]+' — your stream'));
+    var sf=el('div','sfields');
+    var su=inp('number'); su.value=st.t||''; su.setAttribute('aria-label','Setup cost, '+ST[s]);
+    var sm=el('select',''); sm.setAttribute('aria-label','Setup cost charged in, '+ST[s]);
+    var om=el('option','','—'); om.value=''; sm.appendChild(om);
+    for(var mo=0;mo<12;mo++){ var op2=el('option','',MN[mo]); op2.value=String(mo); sm.appendChild(op2); }
+    if(st.m!=='') sm.value=String(st.m);
+    var fee=inp('number'); fee.value=st.f||''; fee.setAttribute('aria-label','Monthly fee, '+ST[s]);
+    var pct=inp('number'); pct.value=st.p||''; pct.setAttribute('aria-label','Percent of each sale, '+ST[s]);
+    var fix=inp('number'); fix.value=st.x||''; fix.setAttribute('aria-label','Cents per sale, '+ST[s]);
+    sf.appendChild(fld('Setup $',su)); sf.appendChild(fld('Charged in',sm)); sf.appendChild(fld('Monthly fee $',fee)); sf.appendChild(fld('% per sale',pct)); sf.appendChild(fld('$ per sale',fix));
+    stm.appendChild(sf);
+    var tbl=document.createElement('table'); tbl.className='tbl inc';
+    var th=document.createElement('thead'); var thr=el('tr','');
+    thr.appendChild(el('th','','Month')); thr.appendChild(el('th','r','Gross $')); thr.appendChild(el('th','r','Sales #')); thr.appendChild(el('th','r','Costs $')); thr.appendChild(el('th','r','Net $'));
+    th.appendChild(thr); tbl.appendChild(th);
+    var tb=document.createElement('tbody');
+    var mrows=[];
     for(var m=0;m<12;m++){
-      var r=0;
-      for(var s=0;s<4;s++){
-        var key=year+'-'+m+'-'+s;
-        var v=num(fields[key].value);
-        data[key]=v; r+=v; col[s]+=v;
-      }
-      rowTot[m].textContent=fmt(r); grand+=r;
+      var tr=el('tr','');
+      tr.appendChild(el('td','mth',MN[m]+' '+year));
+      var gi=inp('number'); gi.value=data.g[year+'-'+m+'-'+s]||''; gi.setAttribute('aria-label','Gross income, '+ST[s]+', '+MN[m]+' '+year);
+      var ni=inp('number'); ni.value=data.n[year+'-'+m+'-'+s]||''; ni.setAttribute('aria-label','Sales count, '+ST[s]+', '+MN[m]+' '+year);
+      var t1=el('td','r'); t1.appendChild(gi); tr.appendChild(t1);
+      var t2=el('td','r'); t2.appendChild(ni); tr.appendChild(t2);
+      var t3=el('td','r','$0'); tr.appendChild(t3);
+      var t4=el('td','tot','$0'); tr.appendChild(t4);
+      tb.appendChild(tr);
+      mrows.push({g:gi,n:ni,c:t3,net:t4});
     }
-    for(var s2=0;s2<4;s2++) sumCell[s2].textContent=fmt(col[s2]);
-    gt.textContent=fmt(grand);
-    try{ localStorage.setItem(K,JSON.stringify(data)); }catch(e){}
+    var sr=el('tr','sum');
+    sr.appendChild(el('td','mth','Total'));
+    var sg=el('td','tot','$0'); sr.appendChild(sg);
+    sr.appendChild(el('td','r',''));
+    var sc=el('td','tot','$0'); sr.appendChild(sc);
+    var sn=el('td','tot','$0'); sr.appendChild(sn);
+    tb.appendChild(sr); tbl.appendChild(tb);
+    stm.appendChild(tbl);
+    host.appendChild(stm);
+    blocks.push({su:su,sm:sm,fee:fee,pct:pct,fix:fix,mrows:mrows,sum:{g:sg,c:sc,net:sn}});
   }
-  for(var k in fields){ fields[k].addEventListener('input',update); fields[k].addEventListener('change',update); }
-  update();
+  var yt=document.createElement('table'); yt.className='tbl inc';
+  var yth=document.createElement('thead'); var ytr=el('tr','');
+  ytr.appendChild(el('th','','The year')); ytr.appendChild(el('th','r','Gross $')); ytr.appendChild(el('th','r','Costs $')); ytr.appendChild(el('th','r','Net $'));
+  yth.appendChild(ytr); yt.appendChild(yth);
+  var ytb=document.createElement('tbody'); var yrows=[];
+  for(var ym2=0;ym2<12;ym2++){
+    var yr=el('tr',''); yr.appendChild(el('td','mth',MN[ym2]+' '+year));
+    var a1=el('td','r','$0'); yr.appendChild(a1); var a2=el('td','r','$0'); yr.appendChild(a2); var a3=el('td','tot','$0'); yr.appendChild(a3);
+    ytb.appendChild(yr); yrows.push({g:a1,c:a2,net:a3});
+  }
+  var ysr=el('tr','sum'); ysr.appendChild(el('td','mth','Year total'));
+  var b1=el('td','tot','$0'); ysr.appendChild(b1); var b2=el('td','tot','$0'); ysr.appendChild(b2); var b3=el('td','tot','$0'); ysr.appendChild(b3);
+  ytb.appendChild(ysr); yt.appendChild(ytb);
+  host.appendChild(yt);
+  function upd(){
+    var ym=[],yc=[],yg=[]; for(var m=0;m<12;m++){ ym.push(0); yc.push(0); yg.push(0); }
+    var TG=0, TC=0, TN=0;
+    for(var s=0;s<4;s++){
+      var b=blocks[s]; var su=num(b.su.value), sm=b.sm.value===''?-1:+b.sm.value, fee=num(b.fee.value), pct=num(b.pct.value), fix=num(b.fix.value);
+      data.s[s]={t:su,m:sm,f:fee,p:pct,x:fix};
+      var tg=0, tc=0, tn=0;
+      for(var m=0;m<12;m++){
+        var key=year+'-'+m+'-'+s;
+        var g=num(b.mrows[m].g.value), n=Math.round(num(b.mrows[m].n.value));
+        data.g[key]=g; data.n[key]=n;
+        var c=fee+fix*n+g*pct/100+(m===sm?su:0);
+        var net=g-c;
+        b.mrows[m].c.textContent=fmt(c); b.mrows[m].net.textContent=fmt(net);
+        tg+=g; tc+=c; tn+=net; ym[m]+=net; yc[m]+=c; yg[m]+=g;
+      }
+      b.sum.g.textContent=fmt(tg); b.sum.c.textContent=fmt(tc); b.sum.net.textContent=fmt(tn);
+      TG+=tg; TC+=tc; TN+=tn;
+    }
+    for(var m3=0;m3<12;m3++){ yrows[m3].g.textContent=fmt(yg[m3]); yrows[m3].c.textContent=fmt(yc[m3]); yrows[m3].net.textContent=fmt(ym[m3]); }
+    b1.textContent=fmt(TG); b2.textContent=fmt(TC); b3.textContent=fmt(TN);
+    MYF=[['$'+Math.round(TG).toLocaleString('en-US'),'gross income this year, your streams'],['$'+Math.round(TC).toLocaleString('en-US'),'costs this year — setup, fees and percent of sales'],['$'+Math.round(TN).toLocaleString('en-US'),'net this year across four streams'],['4','streams — old business, services, investments, launch']];
+    try{ localStorage.setItem(K, JSON.stringify(data)); }catch(e){}
+  }
+  var all=host.querySelectorAll('input,select');
+  for(var ai=0;ai<all.length;ai++){ all[ai].addEventListener('input',upd); all[ai].addEventListener('change',upd); }
+  upd();
 }
+var MYF=[['$0','gross income this year, your streams'],['$0','costs this year — setup, fees and percent of sales'],['$0','net this year across four streams'],['4','streams — old business, services, investments, launch']];
+function countOf(t){ var n=0; for(var i=0;i<rows.length;i++){ var r=rows[i]; if(t==='kw'&&r.kw) n++; else if(t==='m'&&r.m) n++; else if(t.indexOf('role:')===0&&r.a===t.slice(5)) n++; else if(t.indexOf('v>=')===0&&r.v>=+t.slice(3)) n++; else if(t.indexOf('v<')===0&&r.v<+t.slice(2)) n++; } return n; }
+function buildChips(){
+  if(!chips) return;
+  var h='<button type="button" data-f="saved">Saved <i id="savedN">'+savedCount()+'</i></button>';
+  h+='<button type="button" data-f="all"'+(filter==='all'?' class="on"':'')+'>All <i>'+rows.length+'</i></button>';
+  var cs=(CAT&&CAT.chips)||[];
+  for(var i=0;i<cs.length;i++){ var t=cs[i][0]; h+='<button type="button" data-f="'+esc(t)+'"'+(filter===t?' class="on"':'')+'>'+esc(cs[i][1])+' <i>'+countOf(t)+'</i></button>'; }
+  chips.innerHTML=h;
+}
+function factsHTML(f){ var h=''; for(var i=0;i<f.length;i++) h+='<div><b>'+esc(f[i][0])+'</b><span>'+esc(f[i][1])+'</span></div>'; return h; }
+function fillProfile(p){
+  var cat=catOf(p.cat)||CAT, e;
+  if(S('sMeta')) S('sMeta').textContent='Checked '+p.date;
+  if(S('sTitle')) S('sTitle').textContent=p.h1||p.name;
+  if(S('sDeck')) S('sDeck').textContent=p.deck||'';
+  if(S('sFacts')) S('sFacts').innerHTML=factsHTML(p.facts||[]);
+  if(S('sPbLede')) S('sPbLede').textContent='The steps this profile runs on, in order. Each step says what to do and carries its proof. The engine tab has the numbers; the income tab has the '+(cat&&cat.unit==='price'?'prices.':'claims.');
+  var mv='';
+  for(var i=0;i<(p.steps||[]).length;i++){ var st=p.steps[i]; mv+='<li class="move"><h3>'+esc(st[0])+'</h3><p>'+esc(st[1])+'</p><p class="do"><b>Do:</b> '+esc(String(st[2]).replace(/^Do:\s*/,''))+'</p><p class="ev">'+esc(st[3])+'</p></li>'; }
+  if(S('sMoves')) S('sMoves').innerHTML=mv;
+  if(S('sEnd')){ S('sEnd').textContent=p.end||''; S('sEnd').hidden=!p.end; }
+  if(S('sCalH')) S('sCalH').textContent=p.calH||(cat&&cat.calH)||'The four-week calendar';
+  if(S('sCalNote')) S('sCalNote').textContent=p.calNote||'';
+  var sc=p.scripts||{};
+  if(S('dms')){ var dh='<h3 class="sub3">'+esc(sc.h||'Scripts')+'</h3><p class="subnote">'+esc(sc.note||'')+'</p><ol class="dml">'; var cards=sc.cards||[]; for(var j=0;j<cards.length;j++){ var cd=cards[j]; dh+='<li class="dmc"><header class="dmh"><h4>'+esc(cd[0])+'</h4><span>'+esc(cd[1])+'</span></header><p class="dmt" id="dmt'+(j+1)+'">'+esc(cd[2])+'</p><button type="button" class="dmb" data-c="dmt'+(j+1)+'">Copy message</button></li>'; } dh+='</ol>'; S('dms').innerHTML=dh; }
+  var lp='';
+  for(var k=0;k<(p.loop||[]).length;k++){ var l2=p.loop[k]; lp+='<li><h3>'+esc(l2[0])+'</h3><p class="st">'+esc(l2[1])+'</p><p class="m">'+esc(l2[2])+'</p></li>'; }
+  if(S('sLoop')) S('sLoop').innerHTML=lp;
+  if(S('sLoopNote')) S('sLoopNote').textContent=p.loopNote||'';
+  if(S('sChexNote')) S('sChexNote').textContent=p.chexNote||'';
+  var cx='';
+  for(var q2=0;q2<(p.checks||[]).length;q2++){ var ck=p.checks[q2]; var cnt=0; for(var r2=0;r2<rows.length;r2++) if(rows[r2].h.indexOf(q2+1)>=0) cnt++; cx+='<tr><td class="no">'+(q2+1)+'</td><td>'+esc(ck[0])+'</td><td class="r wt">'+esc(String(ck[1]))+'</td><td>'+esc(ck[2]||'')+'</td><td class="r">'+cnt+'</td></tr>'; }
+  if(S('sChexRows')) S('sChexRows').innerHTML=cx;
+  var fh='';
+  for(var f2=0;f2<(p.finds||[]).length;f2++){ var fd=p.finds[f2]; fh+='<div class="finding"><b>'+esc(fd[0])+'</b><p>'+esc(fd[1])+'<small>'+esc(fd[2])+'</small></p></div>'; }
+  if(S('sFinds')) S('sFinds').innerHTML=fh;
+  if(S('sRoleNote')) S('sRoleNote').textContent=p.roleNote||'';
+  var rh='', rl=(cat&&cat.roles)||{};
+  for(var rk in rl){ var vs=[]; for(var r3=0;r3<rows.length;r3++){ if(rows[r3].a===rk) vs.push(rows[r3].v); } if(!vs.length) continue; vs.sort(function(a,b){ return a-b; }); var md=vs[Math.floor(vs.length/2)]; var sm=0; for(var v3=0;v3<vs.length;v3++) sm+=vs[v3]; rh+='<tr><td class="who">'+esc(rl[rk])+'</td><td class="r">'+vs.length+'</td><td class="r">'+fmtV(md)+'</td><td class="r">'+fmtV(Math.round(sm/vs.length))+'</td></tr>'; }
+  if(S('sRolesRows')) S('sRolesRows').innerHTML=rh;
+  if(S('sInLede')) S('sInLede').textContent=p.inLede||'';
+  var lh='';
+  for(var l3=0;l3<(p.claims||[]).length;l3++){ var cl=p.claims[l3]; var hf=cl[3]||''; var lab=/^http/.test(hf)?'Source':hf; lh+='<li><time>'+esc(cl[0])+'</time><div><p class="amt">'+esc(cl[1])+'</p><blockquote>'+esc(cl[2])+'</blockquote><p class="src"><a href="'+esc(hf)+'" target="_blank" rel="noopener">'+esc(lab)+'</a></p></div></li>'; }
+  if(S('sLadder')) S('sLadder').innerHTML=lh;
+  var sp=p.split||{};
+  if(S('sSplit')){
+    if(sp.bands){ var e1=sp.bands[0],e2=sp.bands[1],e3=sp.bands[2];
+      var bs=[[0,e1,'Under $'+e1],[e1,e2,'$'+e1+' to $'+e2],[e2,e3,'$'+e2+' to $'+e3],[e3,1e9,'Over $'+e3]];
+      var cnts=[0,0,0,0]; for(var b2=0;b2<rows.length;b2++){ var vv=rows[b2].v; if(vv<e1)cnts[0]++; else if(vv<e2)cnts[1]++; else if(vv<e3)cnts[2]++; else cnts[3]++; }
+      var hh='<h3 class="sub3">'+esc(sp.h||'The price bands')+'</h3><p class="subnote">'+esc(sp.note||'')+'</p><div class="split"><i class="g1" style="flex:'+Math.max(0.1,cnts[0])+'"></i><i class="g2" style="flex:'+Math.max(0.1,cnts[1])+'"></i><i class="g3" style="flex:'+Math.max(0.1,cnts[2])+'"></i><i class="g4" style="flex:'+Math.max(0.1,cnts[3])+'"></i></div><table class="tbl"><thead><tr><th>Band</th><th class="r">Items</th><th class="r">Share</th></tr></thead><tbody>';
+      for(var b3=0;b3<4;b3++){ hh+='<tr><td><span class="dot g'+(b3+1)+'"></span>'+esc(bs[b3][2])+'</td><td class="r">'+cnts[b3]+'</td><td class="r">'+(rows.length?Math.round(cnts[b3]/rows.length*100):0)+'%</td></tr>'; }
+      hh+='</tbody></table><p class="subnote">'+esc(sp.tail||'')+'</p>';
+      S('sSplit').innerHTML=hh;
+    }
+  }
+  if(S('sLibH')) S('sLibH').textContent=(cat&&cat.lib)||'Library';
+  if(S('tLib')) S('tLib').textContent=(cat&&cat.lib)||'Library';
+  if(S('sLibLede')) S('sLibLede').textContent=p.libLede||'';
+  var mth=p.meth||{};
+  if(S('sMeth')){ var ml=''; var lks=mth.links||[]; for(var l4=0;l4<lks.length;l4++) ml+='<li>'+aOf(lks[l4][1],lks[l4][0])+'</li>'; S('sMeth').innerHTML='<h3>What was collected</h3><p>'+esc(mth.what||'')+'</p><h3>Dates</h3><p>'+esc(mth.date||'')+'</p><h3>Sources</h3><ul class="srcs">'+ml+'</ul>'; }
+}
+var SLOTK=['sMeta','sTitle','sDeck','sFacts','sPbLede','sMoves','sEnd','sCalH','sCalNote','dms','sLoop','sLoopNote','sChexNote','sChexRows','sFinds','sRolesH','sRoleNote','sRolesRows','sInLede','sLadder','sSplit','sLibH','sLibLede','sMeth'];
+function snap(){ for(var i=0;i<SLOTK.length;i++){ var e=S(SLOTK[i]); if(e) SNAP[SLOTK[i]]={'h':e.innerHTML,'hd':e.hidden}; } SNAP.tLib=S('tLib')?S('tLib').textContent:''; }
+function restore(){ for(var i=0;i<SLOTK.length;i++){ var e=S(SLOTK[i]); if(e&&SNAP[SLOTK[i]]){ e.innerHTML=SNAP[SLOTK[i]].h; e.hidden=SNAP[SLOTK[i]].hd; } } if(S('tLib')) S('tLib').textContent=SNAP.tLib||'Reel library'; }
+function buildBar(){
+  var cEl=S('cats'), pEl=S('pchips'); if(!cEl||!pEl) return;
+  var h=''; for(var i=0;i<CATS.length;i++) h+='<button type="button" class="cat'+(CATS[i].id===curCat?' on':'')+'" data-c="'+esc(CATS[i].id)+'">'+esc(CATS[i].name)+'</button>';
+  cEl.innerHTML=h;
+  var list=profsIn(curCat);
+  var ph='<button type="button" class="pchip'+(curId==='me'?' on':'')+'" data-p="me">My profile</button>';
+  for(var j=0;j<list.length;j++) ph+='<button type="button" class="pchip'+(list[j].id===curId?' on':'')+'" data-p="'+esc(list[j].id)+'">'+esc(list[j].name)+'</button>';
+  pEl.innerHTML=ph;
+  var mEl=S('pmeta'), nEl=S('pnote'), cat=catOf(curCat);
+  if(curId==='me'){ mEl.textContent='My profile · your own business · tracked against '+(list.length?list[0].name:'the category'); nEl.hidden=!!list.length; nEl.textContent=list.length?'':(((cat&&cat.about)||'')+' '+((cat&&cat.add)||'')); }
+  else { var p=profOf(curId); if(p) mEl.innerHTML='Checked '+esc(p.date)+' · '+aOf(p.src,p.handle); else mEl.textContent=''; nEl.hidden=true; }
+}
+function apply(){
+  var isMe=(curId==='me');
+  PROF=isMe?(profsIn(curCat)[0]||null):profOf(curId);
+  CAT=catOf((PROF&&PROF.cat)||curCat)||catOf('instagram')||CATS[0];
+  UNIT=(CAT&&CAT.unit)||'views';
+  ROLES=(CAT&&CAT.roles)||BASE_ROLES;
+  if(!PROF||PROF.builtin){ rows=BASE_ROWS; W=BASE_W; } else { W=(PROF.checks||[]).map(function(c){ return c[1]; }); rows=parseRows(PROF.rows||'',W); }
+  filter='all'; query=''; if(q) q.value=''; loadSaved();
+  if(isMe){ if(PROF){ if(PROF.builtin) restore(); else fillProfile(PROF); } else { restore(); } var e;
+    if(S('sMeta')) S('sMeta').textContent='My profile · '+((catOf(curCat)||{}).name||'');
+    if(S('sTitle')) S('sTitle').textContent='My profile';
+    if(S('sDeck')) S('sDeck').textContent='Your own business — setup costs, monthly fees, and a percent of each sale, tracked against the profile you are following.';
+    if(S('sFacts')) S('sFacts').innerHTML=factsHTML(MYF);
+    if(S('sMeth')) S('sMeth').innerHTML='<h3>What this is</h3><p>Your own business, kept on this page. The four streams — old business, services, investments, launch — carry your setup cost (charged once, in the month you choose), a monthly fee and a percent (and fixed cents) of each sale; every month shows gross, costs and net, and the year table adds them up. The playbook, engine, library and scripts above are the profile you follow.</p>';
+  } else if(PROF&&PROF.builtin){ restore(); } else if(PROF){ fillProfile(PROF); }
+  buildChips(); render(); buildCal(); initScorer();
+}
+function saveSel(){ try{ localStorage.setItem(PK, JSON.stringify({c:curCat,id:curId})); }catch(e){} }
+function loadSel(){
+  var c='instagram', id=null;
+  try{ var r=JSON.parse(localStorage.getItem(PK)||'null'); if(r&&r.c&&catOf(r.c)){ c=r.c; id=r.id||'me'; } }catch(e){}
+  curCat=c;
+  if(!id){ var l=profsIn(c); id=l.length?l[0].id:'me'; }
+  if(id!=='me'&&(!profOf(id)||profOf(id).cat!==c)) id='me';
+  curId=id; buildBar(); apply();
+}
+var cEl0=S('cats'), pEl0=S('pchips');
+if(cEl0) cEl0.addEventListener('click', function(ev){ var b=ev.target; while(b&&b!==cEl0&&b.tagName!=='BUTTON') b=b.parentNode; if(!b||b===cEl0) return; curCat=b.getAttribute('data-c')||'instagram'; var l=profsIn(curCat); curId=l.length?l[0].id:'me'; buildBar(); apply(); saveSel(); });
+if(pEl0) pEl0.addEventListener('click', function(ev){ var b=ev.target; while(b&&b!==pEl0&&b.tagName!=='BUTTON') b=b.parentNode; if(!b||b===pEl0) return; curId=b.getAttribute('data-p')||'me'; buildBar(); apply(); saveSel(); });
 function initDM(){
   var box=document.getElementById('dms'); if(!box) return;
-  var btns=box.querySelectorAll('.dmb');
   function copyText(txt, btn){
     function done(ok){
       btn.textContent=ok?'Copied':'Select the message above and copy it';
@@ -1119,22 +1335,20 @@ function initDM(){
       navigator.clipboard.writeText(txt).then(function(){ done(true); }, legacy);
     } else legacy();
   }
-  Array.prototype.forEach.call(btns, function(b){
-    b.addEventListener('click', function(){
-      var t=document.getElementById(b.getAttribute('data-c'));
-      if(t) copyText(t.textContent, b);
-    });
+  box.addEventListener('click', function(ev){
+    var b=ev.target; while(b&&b!==box&&!(b.className&&(' '+b.className+' ').indexOf(' dmb ')>=0)) b=b.parentNode;
+    if(!b||b===box) return;
+    var t=document.getElementById(b.getAttribute('data-c'));
+    if(t) copyText(t.textContent, b);
   });
 }
-window.addEventListener('scroll',spy,{passive:true});
-window.addEventListener('resize',spy);
-updateSavedChip();
-spy();
-render();
-buildCal();
-initScorer();
+snap();
 initIncome();
 initDM();
+window.addEventListener('scroll',spy,{passive:true});
+window.addEventListener('resize',spy);
+spy();
+loadSel();
 })();
 </script>
 </body>
