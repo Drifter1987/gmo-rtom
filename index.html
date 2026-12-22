@@ -1298,13 +1298,13 @@ function apply(){
   ROLES=(CAT&&CAT.roles)||BASE_ROLES;
   if(isMe&&!PROF){ rows=[]; W=BASE_W; } else if(!PROF||PROF.builtin){ rows=BASE_ROWS; W=BASE_W; } else { W=(PROF.checks||[]).map(function(c){ return c[1]; }); rows=parseRows(PROF.rows||'',W); }
   filter='all'; query=''; if(q) q.value=''; loadSaved();
-  if(isMe){ if(PROF){ if(PROF.builtin) restore(); else fillProfile(PROF); } else { restore(); } var e;
+  if(isMe){ var e; if(!PROF){ emptyCat(); } else { if(PROF.builtin) restore(); else fillProfile(PROF);
     if(S('sMeta')) S('sMeta').textContent='My profile · '+((catOf(curCat)||{}).name||'');
     if(S('sTitle')) S('sTitle').textContent='My profile';
     if(S('sDeck')) S('sDeck').textContent='Your own business — setup costs, monthly fees, and a percent of each sale, tracked against the profile you are following.';
     if(S('sFacts')) S('sFacts').innerHTML=factsHTML(MYF);
     if(S('sMeth')) S('sMeth').innerHTML='<h3>What this is</h3><p>Your own business, kept on this page. The four streams — old business, services, investments, launch — carry your setup cost (charged once, in the month you choose), a monthly fee and a percent (and fixed cents) of each sale; every month shows gross, costs and net, and the year table adds them up. The playbook, engine, library and scripts above are the profile you follow.</p>';
-  } else if(PROF&&PROF.builtin){ restore(); } else if(PROF){ fillProfile(PROF); } else { emptyCat(); }
+    } } else if(PROF&&PROF.builtin){ restore(); } else if(PROF){ fillProfile(PROF); } else { emptyCat(); }
   buildChips(); render(); buildCal(); initScorer();
 }
 function emptyCat(){
