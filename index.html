@@ -976,6 +976,7 @@ function moveOf(r){
 }
 var list=document.getElementById('lib'), chips=document.getElementById('chips'), q=document.getElementById('q'), count=document.getElementById('count');
 var filter='all', query='';
+var saved={};
 function loadSaved(){ saved={}; SK=SAVEDK+':'+curId; try{ var svArr=JSON.parse(localStorage.getItem(SK)||'[]'); if(svArr&&svArr.length) svArr.forEach(function(c){ if(typeof c==='string') saved[c]=true; }); }catch(e){} }
 loadSaved();
 function saveNow(){ var a=[]; for(var k in saved) a.push(k); try{ localStorage.setItem(SK, JSON.stringify(a)); }catch(e){} }
