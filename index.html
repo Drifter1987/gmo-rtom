@@ -1024,7 +1024,8 @@ function render(){
     frag.appendChild(li);
   }
   list.textContent=''; list.appendChild(frag);
-  if(filter==='saved'&&n===0) count.textContent='No '+iw+' saved yet — press Save on any '+itemWord(1)+'.';
+  if(!rows.length&&filter!=='saved') count.textContent='No '+itemWord(0)+' yet — no profile in this category.';
+  else if(filter==='saved'&&n===0) count.textContent='No '+iw+' saved yet — press Save on any '+itemWord(1)+'.';
   else count.textContent=(n===rows.length)?('Showing all '+rows.length+' '+iw+', newest first.'):('Showing '+n+' of '+rows.length+' '+iw+'.');
 }
 if(chips){
@@ -1100,8 +1101,9 @@ function initScorer(){
   var out=document.getElementById('scScore'), pct=document.getElementById('scPct'), nx=document.getElementById('scNext');
   function calc(){
     var sum=0, hit=0, best=-1, bi=-1;
-    for(var i=0;i<9;i++){ if(boxes[i].checked){ sum+=SC[i][1]; hit++; } }
-    for(var j=0;j<9;j++){ if(!boxes[j].checked && SC[j][1]>best){ best=SC[j][1]; bi=j; } }
+    for(var i=0;i<boxes.length;i++){ if(boxes[i].checked){ sum+=SC[i][1]; hit++; } }
+    for(var j=0;j<boxes.length;j++){ if(!boxes[j].checked && SC[j][1]>best){ best=SC[j][1]; bi=j; } }
+    if(!boxes.length){ out.textContent='—'; pct.textContent=''; nx.textContent='No profile in this category yet — nothing to score.'; return; }
     out.textContent=hit+'/9';
     pct.textContent=' · '+Math.round(sum/9*100)+'%';
     if(bi<0){ nx.textContent='All nine are ticked — nothing left to raise.'; return; }
@@ -1294,7 +1296,7 @@ function apply(){
   CAT=catOf((PROF&&PROF.cat)||curCat)||catOf('instagram')||CATS[0];
   UNIT=(CAT&&CAT.unit)||'views';
   ROLES=(CAT&&CAT.roles)||BASE_ROLES;
-  if(!PROF||PROF.builtin){ rows=BASE_ROWS; W=BASE_W; } else { W=(PROF.checks||[]).map(function(c){ return c[1]; }); rows=parseRows(PROF.rows||'',W); }
+  if(isMe&&!PROF){ rows=[]; W=BASE_W; } else if(!PROF||PROF.builtin){ rows=BASE_ROWS; W=BASE_W; } else { W=(PROF.checks||[]).map(function(c){ return c[1]; }); rows=parseRows(PROF.rows||'',W); }
   filter='all'; query=''; if(q) q.value=''; loadSaved();
   if(isMe){ if(PROF){ if(PROF.builtin) restore(); else fillProfile(PROF); } else { restore(); } var e;
     if(S('sMeta')) S('sMeta').textContent='My profile · '+((catOf(curCat)||{}).name||'');
@@ -1302,8 +1304,35 @@ function apply(){
     if(S('sDeck')) S('sDeck').textContent='Your own business — setup costs, monthly fees, and a percent of each sale, tracked against the profile you are following.';
     if(S('sFacts')) S('sFacts').innerHTML=factsHTML(MYF);
     if(S('sMeth')) S('sMeth').innerHTML='<h3>What this is</h3><p>Your own business, kept on this page. The four streams — old business, services, investments, launch — carry your setup cost (charged once, in the month you choose), a monthly fee and a percent (and fixed cents) of each sale; every month shows gross, costs and net, and the year table adds them up. The playbook, engine, library and scripts above are the profile you follow.</p>';
-  } else if(PROF&&PROF.builtin){ restore(); } else if(PROF){ fillProfile(PROF); }
+  } else if(PROF&&PROF.builtin){ restore(); } else if(PROF){ fillProfile(PROF); } else { emptyCat(); }
   buildChips(); render(); buildCal(); initScorer();
+}
+function emptyCat(){
+  var cat=catOf(curCat)||{}, e;
+  if(e=S('sMeta')) e.textContent='No profile yet';
+  if(e=S('sTitle')) e.textContent=cat.name||'No profile';
+  if(e=S('sDeck')) e.textContent=cat.about||'';
+  if(e=S('sFacts')) e.innerHTML='';
+  if(e=S('sPbLede')) e.textContent=cat.add||'';
+  if(e=S('sMoves')) e.innerHTML='';
+  if(e=S('sEnd')){ e.textContent=''; e.hidden=true; }
+  if(e=S('sCalH')) e.textContent=cat.calH||'The four-week calendar';
+  if(e=S('sCalNote')) e.textContent='';
+  if(e=S('dms')) e.innerHTML='';
+  if(e=S('sLoop')) e.innerHTML='';
+  if(e=S('sLoopNote')) e.textContent='';
+  if(e=S('sChexNote')) e.textContent='';
+  if(e=S('sChexRows')) e.innerHTML='';
+  if(e=S('sFinds')) e.innerHTML='';
+  if(e=S('sRoleNote')) e.textContent='';
+  if(e=S('sRolesRows')) e.innerHTML='';
+  if(e=S('sInLede')) e.textContent=cat.add||'';
+  if(e=S('sLadder')) e.innerHTML='';
+  if(e=S('sSplit')) e.innerHTML='';
+  if(e=S('sLibH')) e.textContent=cat.lib||'Library';
+  if(e=S('tLib')) e.textContent=cat.lib||'Library';
+  if(e=S('sLibLede')) e.textContent='No profile in this category yet. '+((cat.add)||'');
+  if(e=S('sMeth')) e.innerHTML='<h3>What this is</h3><p>'+esc(cat.about||'')+'</p><h3>Adding a profile</h3><p>'+esc(cat.add||'')+'</p>';
 }
 function saveSel(){ try{ localStorage.setItem(PK, JSON.stringify({c:curCat,id:curId})); }catch(e){} }
 function loadSel(){
