@@ -47,7 +47,21 @@ add:'Profiles are collected here and added through the pipeline: collect, interp
 roles:{F:'Free',L:'Under $5',M:'$5 to $10',H:'Over $10'},
 chips:[['kw','Keyword'],['v<5','Under $5'],['m','Price shown'],['v>=10','$10 and over']],
 cal:[['Title to push','top'],['Title to push','top'],['Title to push','top'],['Title to push','top'],['Title to push','top'],['Under $5','role:L'],['Over $10','role:H']],
-calH:'The four-week shelf plan',calW:'Week',calL:' — launch week'}
+calH:'The four-week shelf plan',calW:'Week',calL:' — launch week'},
+{id:'websites',name:'Website building',unit:'price',noun:'build',lib:'Build library',scripts:'Client scripts',
+about:'Follow a builder: the sites they ship, the niche they serve, the page structure, the stack, the price and the retainer that follows the build.',
+add:'No builder is collected yet. The pipeline adds one from a public portfolio: collect the project list and prices, interpret the build steps, commit the profile. Then every tab switches to that builder.',
+roles:{E:'Entry build',C:'Core build',H:'High-ticket build'},
+chips:[['kw','Niche'],['role:H','High-ticket'],['m','Project price'],['v>=5000','$5k+']],
+cal:[['Case study','role:H'],['Case study','role:H'],['Case study','role:H'],['Case study','role:H'],['Case study','role:H'],['Entry build','role:E'],['Core build','role:C']],
+calH:'The four-week build plan',calW:'Week',calL:' — pitch week'},
+{id:'aiads',name:'AI-generated ads',unit:'views',noun:'ad',lib:'Ad library',scripts:'Client scripts',
+about:'Follow an ad studio: the AI-made ads it ships, the hook in the first second, the product, the format, the iteration and the retainer.',
+add:'No ad studio is collected yet. The pipeline adds one from a public ad portfolio: collect the ads and captions, interpret the ad steps, commit the profile. Then every tab switches to that studio.',
+roles:{P:'Product ad',U:'UGC-style ad',A:'AI avatar ad',S:'Static ad'},
+chips:[['kw','Hook'],['role:U','UGC'],['m','Offer'],['v>=1000000','1M+']],
+cal:[['Ad breakdown','role:P'],['Ad breakdown','role:P'],['Ad breakdown','role:P'],['Ad breakdown','role:P'],['Ad breakdown','role:P'],['UGC-style ad','role:U'],['AI avatar ad','role:A']],
+calH:'The four-week ad plan',calW:'Week',calL:' — test week'}
 ];
 
 

@@ -931,7 +931,7 @@ function profOf(id){ for(var pi=0;pi<PROFILES.length;pi++) if(PROFILES[pi].id===
 function profsIn(c){ var a=[]; for(var qi=0;qi<PROFILES.length;qi++) if(PROFILES[qi].cat===c) a.push(PROFILES[qi]); return a; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function aOf(href,txt){ return '<a href="'+esc(href)+'" target="_blank" rel="noopener">'+esc(txt)+'</a>'; }
-function itemWord(n,uc){ if(uc||UNIT==='price'){ var e=(CAT&&CAT.id==='ebooks'); return e?(n===1?'title':'titles'):(n===1?'product':'products'); } return (n===1?'reel':'reels'); }
+function itemWord(n,uc){ var noun=(CAT&&CAT.noun)||''; if(noun) return n===1?noun:noun+'s'; if(uc||UNIT==='price'){ var e=(CAT&&CAT.id==='ebooks'); return e?(n===1?'title':'titles'):(n===1?'product':'products'); } return (n===1?'reel':'reels'); }
 var LINKBASE={allbirds:'https://www.allbirds.com/products/',eagleputts:'https://eagleputts.gumroad.com/l/'};
 function linkOf(c){ var b=(PROF&&LINKBASE[PROF.id])||'https://www.instagram.com/reel/'; return b+c+(PROF&&PROF.builtin?'/':''); }
 function testItem(r,t){
@@ -956,6 +956,19 @@ function moveOf(r){
     if(r.a==='M') return 'Do: price the core title under $10 and ask for the review.';
     if(r.a==='H') return 'Do: sell the big pack over $10, never a single template.';
     return 'Do: list it.';
+  }
+  if(id==='websites'){
+    if(r.a==='E') return 'Do: sell a fixed-scope entry build at one price, with the pages named.';
+    if(r.a==='C') return 'Do: lead with the core build and show the page structure before the price.';
+    if(r.a==='H') return 'Do: sell the high-ticket build with a retainer, and publish the case study.';
+    return 'Do: publish the build as a case study.';
+  }
+  if(id==='aiads'){
+    if(r.a==='P') return 'Do: lead with the product and the result, then show the ad.';
+    if(r.a==='U') return 'Do: publish the UGC-style ad and the hook that carries it.';
+    if(r.a==='A') return 'Do: show the AI avatar ad and name the tool behind it.';
+    if(r.a==='S') return 'Do: post the static ad and the offer it makes.';
+    return 'Do: publish the ad and the result.';
   }
   if(UNIT==='price'){
     if(r.a==='S') return 'Do: put a compare-at price on the product and show the old price.';

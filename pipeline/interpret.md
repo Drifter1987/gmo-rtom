@@ -32,7 +32,7 @@ items; weights and roles are judgement, and the page says so.
 
 - Choose the role from the first signal that fits, in a fixed order, and write that order in the Method tab.
 - The role mix (count, median, average) is counted from the rows.
-- Creator profiles keep the eight roles; store profiles use their own (Shopify: on sale, over $100, core; e-books: free, under $5, $5 to $10, over $10).
+- Creator profiles keep the eight roles; store profiles use their own (Shopify: on sale, over $100, core; e-books: free, under $5, $5 to $10, over $10). Website builders use entry build, core build and high-ticket build; AI ad studios use product ad, UGC-style ad, AI avatar ad and static ad.
 
 ## 5. Library rows
 

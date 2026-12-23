@@ -18,7 +18,7 @@ costs, and fill the Method text with what was collected and when.
 
 Add the entry to `window.PROFILES` in `profiles.js` under the category's id
 from `window.CATEGORIES` (instagram, facebook, tiktok, shopify, alibaba,
-dropshipping, ebooks).
+dropshipping, ebooks, websites, aiads).
 
 ## 3. Commit
 
