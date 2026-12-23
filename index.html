@@ -1013,8 +1013,9 @@ function match(r){
 }
 function render(){
   var frag=document.createDocumentFragment(), n=0, iw=itemWord(rows.length);
-  for(var i=rows.length-1;i>=0;i--){
-    var r=rows[i]; if(!match(r)) continue; n++;
+  var view=rows.slice().sort(function(x,y){ var dx=x.d||'', dy=y.d||''; return dx<dy?-1:dx>dy?1:0; });
+  for(var i=view.length-1;i>=0;i--){
+    var r=view[i]; if(!match(r)) continue; n++;
     var li=el('li','rc');
     var top=el('div','rc-top');
     if(r.d){ var tm=el('time','',r.d); tm.setAttribute('datetime',r.d); top.appendChild(tm); }
@@ -1280,7 +1281,7 @@ function fillProfile(p){
       for(var b3=0;b3<4;b3++){ hh+='<tr><td><span class="dot g'+(b3+1)+'"></span>'+esc(bs[b3][2])+'</td><td class="r">'+cnts[b3]+'</td><td class="r">'+(rows.length?Math.round(cnts[b3]/rows.length*100):0)+'%</td></tr>'; }
       hh+='</tbody></table><p class="subnote">'+esc(sp.tail||'')+'</p>';
       S('sSplit').innerHTML=hh;
-    }
+    } else { S('sSplit').innerHTML=''; }
   }
   if(S('sLibH')) S('sLibH').textContent=(cat&&cat.lib)||'Library';
   if(S('tLib')) S('tLib').textContent=(cat&&cat.lib)||'Library';

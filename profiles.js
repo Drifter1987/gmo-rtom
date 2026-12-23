@@ -2,7 +2,7 @@ window.CATEGORIES=[
 {id:'instagram',name:'Instagram creator',unit:'views',lib:'Reel library',scripts:'DM scripts',
 about:'Follow a creator: the reels they post, the word they ask for in the comments, the free asset in the DMs, the list and the launch.',
 add:'Profiles are collected here and added through the pipeline: collect, interpret, commit.',
-roles:{T:'Tactical value',P:'Personal story',M:'Mindset / life',S:'Money story',E:'Engagement bait',C:'Comment CTA',L:'Lead magnet',O:'Offer / scarcity'},
+roles:{T:'Tactical value',P:'Personal story',M:'Mindset / life',S:'Money story',E:'Engagement bait',C:'Keyword CTA',L:'Lead magnet',O:'Offer / scarcity'},
 chips:[['kw','Keyword CTA'],['role:O','Offer'],['m','Money'],['v>=1000000','1M+']],
 cal:[['Proof reel','role:T'],['Proof reel','role:T'],['Proof reel','role:T'],['Proof reel','role:T'],['Proof reel','role:T'],['Keyword reel','kw'],['Personal story','role:P']],
 calH:'The four-week calendar',calW:'Week',calL:' — launch week'},
@@ -322,5 +322,168 @@ rows:`|PrintablesMockupBundle|6.99|M|bb|Canva|$6.99
 |ChatGPTPromptsPackTheCompleteAIToolkitforEveryNiche|19|H|c1|AI|$19+
 |AIASMRVideoPromptsBundle|5|M|dx|PLR|$5+
 |460ChatGPTPromptsforDigitalProductCreationMarketing|7.99|M|c4|AI|$7.99+
-|DigitalMarketingCourseBundle12MiniCourses450ChatGPTPrompts|12|H|dt|PLR|$12+`}
+|DigitalMarketingCourseBundle12MiniCourses450ChatGPTPrompts|12|H|dt|PLR|$12+`},
+
+{id:'wolfofbey',cat:'instagram',name:'Jad Al Fakhani',handle:'@wolfofbey',src:'https://www.instagram.com/wolfofbey/reels/',date:'7 Jun 2026 to 22 Dec 2026',
+h1:'The Ecom Engine',
+deck:'A Lebanese e-commerce operator turned educator: 341 reels in six months, 9.8M views, 331K followers — and a funnel that turns product-source videos into DMs, a free training, and applications to a high-ticket program. The eight steps the machine runs on.',
+facts:[['341','reels in the sample, 7 Jun to 22 Dec 2026'],['9.8M','views across them; median 17,400'],['331K','followers; 10,100+ students claimed in the bio'],['52','reels ask for a keyword across all 341; 27 are offer posts']],
+steps:[
+['Build a business before you teach one.','Jad started as a media buyer, then founded Beycom LLC — an e-commerce accelerator that launches, acquires and invests in stores — and Whiteberry Media, a content agency. Forbes Middle East listed him at 27, in Commerce & Finance, with 3,150 launched businesses and a Shopify ambassador partnership. The course is the third business, not the first.','Do: build or operate something real first. Sell the system only after it has produced a result you can name.','Proof: Forbes Middle East 30 Under 30 2024, #18; Beycom and Whiteberry Media in the listing.'],
+['Make sourcing the hook.','The strongest product reels do not start with a lesson; they start with a price gap. “$60 on the shelf, $6 from the source.” “This $8.50 product is selling for $300 on Shopify — a 3,429% markup.” “A $600 AI hairdryer — you can buy from China for $32.” The product is the proof, and the source is the secret.','Do: show the shelf price and the source price in the first line. One product per reel.','Proof: CANTON is asked for in 13 reels; 16 supplier-list reels carry a keyword.'],
+['Give the list away by DM.','“DM me CANTON for the suppliers list.” “Comment EYE PATCH for the suppliers list.” “DM me START if you are ready.” Fifty-two reels ask for a keyword, and the words split into two jobs: CANTON, PRODUCT, CARS and EYE pull a free asset; START, ENGINE, ECOM, FREELANCER and BUSINESS open a sales conversation.','Do: one word per asset. Deliver the free list in the DM, then make the next step a conversation.','Proof: 52 keyword reels — CANTON 13, START 11, ENGINE 4, ECOM 3.'],
+['Show students, not just yourself.','“Students who crossed $100K, $500K, and $1,000,000.” “Huge shoutout to these 3 students.” “From a chemistry teacher to a $1,000,000+ eCom owner in Lebanon.” The proof is other people’s results, posted as a regular series. The caption names the milestone and the person.','Do: post one student result a week, with the number and the starting point. Ask before you post.','Proof: 64 reels carry a result or proof signal; 27 are offer or programme reels.'],
+['Sell a programme, not a course.','The paid product is the Wolfofbey eCommerce Engine — a mentorship with weekly calls, a Discord, 60+ blueprints and a 6-Figure Membership. The site calls it an ecosystem, not a course. The price is not published; a 2025 review reports $3,000, and the application is a call.','Do: sell the implementation and the room, not the videos. Put the price behind an application.','Proof: the Engine page, 22 Dec 2026; reported $3,000 in a 2025 review.'],
+['Make authority do the selling.','Forbes 30 Under 30, university talks, podcast appearances, a stage event at Seaside Arena, a Canton Fair trip and a second China trip for 2027. The authority posts are the top of the funnel: the two event reels alone reached 365K and 263K views.','Do: collect third-party proof — a list, a stage, a university, a partner — and post it as content.','Proof: 23 authority or event reels; the two event reels at 365K and 263K.'],
+['Add the next offer before the first one fades.','The shelf now holds Engine (global), Engine Arabia (GCC and COD), Digital Empire 2.0 (B2B agency), a China sourcing trip, event tickets, and partner offers (Shopify for $1/month, Areeba, MyMonty, FxPro). Each one is a different buyer at a different budget.','Do: add one adjacent offer a year — a region, a format or a service — and keep the core programme as the anchor.','Proof: the official links page, 22 Dec 2026.'],
+['Publish the loss, not only the win.','The origin story is public: losing everything at 18, almost $1M of family debt, and later losing $850,000 in crypto. The losses make the income claims believable and give the feed its most-shared personal posts.','Do: tell the loss with the number and the lesson. Never let the highlight reel be the whole story.','Proof: the Titans podcast caption, 15 Sep 2026; “Losing everything was a canon event in my story,” 2 Dec 2026.']
+],
+end:'The end state: the free feed sells the sourcing dream, the DM collects the lead, the free training warms it, the application sells the Engine, and the student results feed the next reel. The course is not the business — it is the monetisation layer on top of the businesses.',
+loop:[
+['The product gap','$6 → $60','Show the source price against the shelf price.'],
+['The keyword','52 reels','One word per asset: CANTON, START, ENGINE.'],
+['The DM','16 list reels','Deliver the supplier list; open the conversation.'],
+['The programme','27 offer reels','Engine, Arabia, Digital Empire, China trip.'],
+['The proof','64 reels','Student milestones and income claims.']
+],
+loopNote:'The loop restarts: every student result becomes a reel, every reel fills the DMs, and the DMs fill the next Engine cohort.',
+chexNote:'What a reel does, read from its caption. A reel’s score is the sum of the weights it earns, divided by 9. The weights are my judgement, not Instagram data. The counts in this table cover the 100 newest reels in the library; the findings below count all 341.',
+checks:[
+['Hook in the first line',0.7,'A question, a price gap, a POV, or a bold claim in the first 110 characters.'],
+['A price or a markup',0.75,'A dollar figure, a percentage, or “source vs shelf”.'],
+['Tactical value',0.7,'How-to, steps, a framework, a mistake, product research, ads, branding.'],
+['Proof of a result',0.65,'A student, a client, a milestone, a revenue figure.'],
+['Keyword DM CTA',0.85,'DM me WORD, Comment WORD, Send me WORD.'],
+['Free lead magnet',0.8,'Suppliers list, free training, ebook, guide, checklist, blueprint.'],
+['Paid programme',0.6,'Engine, academy, mentorship, apply, enroll, course, seats.'],
+['Urgency',0.5,'Now, today, limited, closing, deadline, only.'],
+['Authority or event',0.55,'Forbes, 30 Under 30, stage, arena, university, podcast, Canton Fair.']
+],
+finds:[
+['49%','168 of the 341 reels are Mindset / life — the default when a caption carries no keyword, price or tactic. The feed is a personality feed with a funnel inside it.','168 of 341 reels'],
+['52','Fifty-two reels ask for a keyword. The biggest word is CANTON (13), then START (11), ENGINE (4), ECOM (3).','Keyword reels'],
+['27','Twenty-seven reels are offer or programme posts, and 26 are lead magnets — about one offer or list reel for every five free ones.','Offer and lead-magnet reels, all 341'],
+['365K','The two event reels for “The Change Starts Now” are the largest in the sample — 365K and 263K views. The stage is the content.','Two event reels, Nov 2026'],
+['$3,000','The Engine price is not published. A 2025 review reports $3,000 one-time and calls the training structured but the sales page urgency-heavy. Public Reddit threads are hostile; none of the income claims are audited.','Reported price, 2025 review']
+],
+roleNote:'Each reel gets one role from its caption: programme offer first, then lead magnet, then keyword CTA, money story, personal story, tactical value, engagement bait, and Mindset / life as the default. The role mix covers the 100 newest reels in the library; the findings cover all 341.',
+inLede:'What the captions say the business has paid — in the channel’s own words, each line linked to its reel. These are claims from the captions and the podcast, not audited accounts.',
+claims:[
+['15 Sep 2026','$150k / month','“reaching $150,000/month in net profit” — the Titans podcast caption; also “losing $850,000 in crypto”.','https://www.instagram.com/reel/DdUUiqZoX4r/'],
+['15 Nov 2026','$100,000','“The info in this notebook has made over $100,000 this year alone.”','https://www.instagram.com/reel/Dfwu0BETgTL/'],
+['9 Nov 2026','$5,000','“This is the one story I’ll never get tired of. How I made my first $5,000.”','https://www.instagram.com/reel/DfhO9Paog6N/'],
+['26 Jul 2026','$100K–$1M','“students who crossed $100K, $500K, and $1,000,000” — the 6-figure Engine meeting.','https://www.instagram.com/reel/DbQu6EkoWtZ/'],
+['30 Jul 2026','$1,000,000+','“From a chemistry teacher to a $1,000,000+ eCom owner in Lebanon.”','https://www.instagram.com/reel/Dbav1fcgHCv/'],
+['28 Jul 2026','$1,000,000','“Almost at $1,000,000 in under 2 years. He left the UK to come build this empire.”','https://www.instagram.com/reel/DbVz9JZAS4p/'],
+['24 Nov 2026','Highest month','“This is my highest paid month from eCom in Lebanon” — no figure given.','https://www.instagram.com/reel/DgH9X22khXh/'],
+['19 Nov 2026','$20 / ticket','“Tickets from $20” for The Change Starts Now, Seaside Arena, 16 Dec.','https://www.instagram.com/reel/Df7aUdRoP-b/']
+],
+libLede:'The 100 newest of the 341 reels, newest first. Every row carries its role, its score on the nine checks, the keyword it asks for, any money line, and a link to the reel.',
+calNote:'Built from the feed: five proof reels, one keyword reel and one personal story every week. Week 4 is a pitch week. Every slot links a reel from the library to copy.',
+calH:'The four-week content plan',calW:'Week',calL:' — pitch week',
+scripts:{h:'DM scripts',note:'Three messages for the funnel — the supplier list, the Engine conversation and the application close. Copy one and fill in the brackets.',cards:[
+['The supplier list','Sent when someone comments or DMs CANTON.','Hey! Here’s the suppliers list I promised — [link]. It has the products from the video, the source prices and the MOQ. Pick one, test it, and tell me how it goes.'],
+['The Engine conversation','Sent after the free list or the free training.','Quick question — are you trying to start a store or scale one you already have? If you’re serious, I can send you the free training and then we can look at whether the Engine is a fit.'],
+['The application close','Sent when the call is booked or the doors are closing.','Doors to the Engine close [date]. If you want the system, the weekly calls and the supplier network, apply today — [link]. If it’s not a fit, the call will tell you that too.']
+]},
+meth:{what:'The public reels tab of instagram.com/wolfofbey, 341 reels from 7 June to 22 December 2026. Views are the tile counts; captions came from Instagram’s public embed page for each reel. The profile bio, followers and link were read from the profile header. Business history: Forbes Middle East 30 Under 30 2024 (#18), the Wolfofbey and Engine sites, and a 2025 third-party review. The price is not published; the review reports $3,000. Reviews are divided: the 2025 review calls the training structured but the marketing urgency-heavy; public Reddit threads are hostile and some call it a scam, which this page does not verify.',date:'Each reel’s date is decoded from its shortcode. The 100 newest are in the library; the counts and medians cover all 341.',links:[['Instagram profile','https://www.instagram.com/wolfofbey/'],['Reels tab','https://www.instagram.com/wolfofbey/reels/'],['Official links','https://wolfofbey.com/links'],['Wolfofbey site','https://wolfofbey.com/'],['Engine page','https://engine.wolfofbey.com/'],['Forbes 30 Under 30 2024','https://www.forbesmiddleeast.com/lists/30-under-30-2024/mohamad-jad-el-fakhani/'],['2025 review','https://launchpadreviews.bearblog.dev/wolf-of-bey-review/']]},rows:`2026-12-22|DhQHHolz0M4|6429|C|p|PROFIT|
+2026-12-21|DhN2_aCCuLI|9706|L|12||90%
+2026-12-20|DhLf8u4jgxU|6852|M|0||
+2026-12-20|DhLEis8DS5R|10300|C|49|FREELANCER|
+2026-12-19|DhIt477zCE0|14400|M|0||
+2026-12-19|DhIR9DLmbRx|7475|E|1||
+2026-12-18|DhF_OFCv2OE|10400|M|ao||
+2026-12-18|DhFWu2zoZoQ|21400|M|0||
+2026-12-17|DhDWtWECbWF|11200|T|4||
+2026-12-16|DhAjkgujRK1|18200|C|l|START|
+2026-12-15|Dg-oCRaov4p|6721|M|0||
+2026-12-15|Dg9xHO-ETnb|12000|E|1||
+2026-12-14|Dg7jzBOIQ0_|15500|M|0||
+2026-12-13|Dg48FtrD6ag|16700|C|h|START|
+2026-12-12|Dg2r5tZiaAL|26700|M|0||
+2026-12-12|Dg2QdS2Dkef|27000|M|2||
+2026-12-11|Dg0HF8-CNaL|12900|C|41|START|
+2026-12-11|DgzrqRdFJd6|10700|M|0||
+2026-12-10|DgxGzHvHG0Y|13700|M|1||
+2026-12-09|DgvLFRzzKms|9777|M|ao||
+2026-12-09|DguovhJzVxu|16000|C|49|START|
+2026-12-08|DgstLP7IKtT|12700|P|7c||
+2026-12-08|DgslZIBIKDq|9044|M|0||
+2026-12-08|DgrvffPD3KU|14000|L|80||
+2026-12-07|Dgpz89Age17|24100|M|0||
+2026-12-07|DgpoYvSq0Qk|22700|E|3l||
+2026-12-07|DgpYYg0HSUQ|42600|T|3o||
+2026-12-06|DgnHDafgJIc|24200|M|0||
+2026-12-05|Dgk4A_5CszV|15200|M|1||
+2026-12-05|DgkVRTJErI4|33600|M|1||
+2026-12-04|Dgh3v1Ckpxm|13200|P|1||
+2026-12-03|Dgf35P9ie1F|9553|M|0||
+2026-12-03|DgfL_Ugz1R1|12600|T|4||
+2026-12-02|Dgc761sG4Bn|11100|P|78||
+2026-12-02|DgcnSTiDCKO|30200|M|0||
+2026-12-02|Dgb6U8_MFbw|17500|O|5c||
+2026-12-01|DgaChTRGt5p|14400|O|2g|ENGINE|
+2026-11-30|DgXfcCjjTX_|22000|T|5||
+2026-11-29|DgVbJTBtzSX|216000|M|0||
+2026-11-29|DgVUU5kTpy9|48900|T|5||
+2026-11-29|DgU9xvvI3Iu|22900|M|0||
+2026-11-28|DgSs0beMbWk|50600|M|0||
+2026-11-28|DgST-cNTeK7|16000|M|0||
+2026-11-28|DgSVFmVoauI|16600|E|8x||
+2026-11-27|DgQKkMStV-j|195000|M|0||
+2026-11-27|DgPawvPkcUR|22400|L|cf|CANTON|$40
+2026-11-26|DgN0Arzo4gs|39000|P|3k||
+2026-11-26|DgNfHFQnE9g|15100|M|0||
+2026-11-26|DgNDgXnzxaz|11100|C|l|ECOM|
+2026-11-25|DgK43cAIFlw|30300|O|dj||20%
+2026-11-25|DgJ5z5HIt_y|121000|S|f||$10,000,
+2026-11-24|DgIVn8ikjyk|13400|L|1r|CANTON|$6.53.
+2026-11-24|DgH9X22khXh|139000|T|5||
+2026-11-23|DgFVUnjEtPn|32500|L|8r|CANTON|$100
+2026-11-22|DgDP7cikSnm|12600|M|0||
+2026-11-22|DgCioFwzXJt|13700|C|40|START|
+2026-11-21|DgAZY9ElITH|23500|L|1q|CANTON|$30
+2026-11-21|DgALuWjoTJb|11100|M|0||
+2026-11-20|Df-CW8kj5ww|34400|L|1r|CANTON|$0.88.
+2026-11-19|Df7aUdRoP-b|263000|O|cq||$20,
+2026-11-18|Df44xG-GejI|130000|L|1d|CANTON|
+2026-11-18|Df4kBDHzeSZ|11700|C|g|FREELANCER|
+2026-11-17|Df2T_cNGmgk|20100|S|9||
+2026-11-17|Df18a8_Ii2a|20000|L|dg||
+2026-11-17|Df1q6zrjdsi|12900|M|3k||
+2026-11-16|DfzvNRrAdCU|9596|M|0||
+2026-11-16|DfzhbDcDDlv|30000|M|5||
+2026-11-15|DfxYLbQEoHd|27800|S|e||$15
+2026-11-15|DfxDfu4gIT1|11800|M|1||
+2026-11-15|Dfwu0BETgTL|25400|O|2i|ENGINE|$100,000
+2026-11-14|DfulmiGgiW_|48100|L|1q|CANTON|$60
+2026-11-14|DfuX8Erku97|12500|O|24||
+2026-11-13|DfsOh-GCS-z|14800|O|5f||90%
+2026-11-13|Dfr57JeieJg|26300|L|1r|CANTON|$5,000.
+2026-11-13|DfrsEzoTm-V|34900|E|1||
+2026-11-12|DfpptLYAtgg|12000|M|1||
+2026-11-12|Dfpb-8eD2ua|29800|L|1r|CANTON|$3.70
+2026-11-11|Dfm3QY-iQ4n|44500|L|8q|CANTON|$600
+2026-11-11|DfmbmfETEJc|19800|L|w||
+2026-11-10|DfkgOZEjxxt|27900|L|1m|CANTON|$4
+2026-11-10|DfkLkAkDUct|12400|M|0||
+2026-11-09|Dfh7WEsDgbw|83800|L|1q|EYE|$1.20
+2026-11-09|Dfhtf24t9VI|365000|O|cq||$20
+2026-11-09|DfhO9Paog6N|24500|S|f||$5,000.
+2026-11-08|DffWistHyJf|17700|T|4||
+2026-11-08|Dfe7GFTDV6H|21700|L|1r|PRODUCT|$8.50
+2026-11-07|Dfcx2LdkY9T|26200|M|3k||
+2026-11-07|DfcdKLDkTll|13600|M|0||
+2026-11-07|Dfb8Y7lgO52|54100|M|1||
+2026-11-06|DfZ_F3BTzLS|198000|E|1||
+2026-11-06|DfZhw_kjnMu|53400|L|1n|CANTON|$1.50.
+2026-11-05|DfXMx59COHp|20400|L|v|CARS|$6
+2026-11-04|DfU1tdXjRpo|182000|T|6||900%
+2026-11-04|DfUM3SSCk3L|36700|S|3||
+2026-11-03|DfStymRIrz_|44300|L|1m|CANTON|91%
+2026-11-03|DfSQuO8iBDm|12000|M|3k||
+2026-11-03|DfR8G5czaOZ|23300|O|28|ALEX|
+2026-11-02|DfQHRgrIit6|112000|T|4||
+2026-11-02|DfO2KxVIdOu|31200|M|0||
+2026-11-01|DfMnO-roJmV|27100|M|75||`}
 ];

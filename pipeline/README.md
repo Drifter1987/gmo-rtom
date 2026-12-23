@@ -31,6 +31,11 @@ category in the bar.
 - Allbirds — the product feed at allbirds.com, 327 products, checked 22 Dec 2026.
 - Eagle Putts — the Gumroad page at eagleputts.gumroad.com, 32 titles from a
   shelf of 119, checked 22 Dec 2026.
+- Wolfofbey — the public reels tab of instagram.com/wolfofbey, 341 reels from
+  7 Jun to 22 Dec 2026 (the 100 newest are in the library), plus the Forbes
+  Middle East 30 Under 30 2024 profile, the Wolfofbey and Engine sites, and a
+  2025 third-party review. The Engine price is not published; the review
+  reports $3,000.
 - Fees for the cost templates, checked 22 Dec 2026: Shopify Basic $39/mo or
   $29/mo annual, online card rate 2.9% + 30¢, 2% third-party gateway;
   Amazon KDP 70% royalty at $2.99–$12.99 and 35% outside that band;
