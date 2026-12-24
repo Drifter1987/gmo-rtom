@@ -178,6 +178,10 @@ h3{font-size:17px;line-height:1.35;margin:0 0 6px}
 .inc input:focus{border-color:var(--ink)}
 .inc .tot{font-family:var(--disp);font-size:20px;line-height:1;font-weight:700;white-space:nowrap}
 .inc tr.sum td{border-top:1px solid var(--ink);border-bottom:0;padding-top:9px}
+.wl{min-width:520px}
+.wl input[type="date"]{text-align:left;min-width:130px}
+.wl .del{appearance:none;-webkit-appearance:none;border:1px solid var(--rule);background:var(--card);color:var(--muted);font:600 12px/1 var(--sans);padding:8px 9px;border-radius:0;cursor:pointer}
+.wl .del:active{border-color:var(--ink);color:var(--ink)}
 .dms{margin:22px 0 8px;border:1px solid var(--ink);background:var(--card);padding:16px 16px 14px}
 .dms .sub3{margin-top:0}
 .dml{list-style:none;margin:8px 0 0;padding:0}
@@ -431,6 +435,27 @@ tick();
 <p class="sc-score"><b id="scScore">0/9</b><span id="scPct"> · 0%</span></p>
 <p class="sc-next" id="scNext">Tick the checks the draft earns.</p>
 </div>
+</div>
+<div class="track" id="wklog">
+<h3 class="sub3">Weekly results log</h3>
+<p class="subnote">Log each reel you post — its date, views, the keyword comments it pulled and the sign-ups. The page adds them up by week and sets your keyword comments against the channel’s 51,900 median views on keyword reels. Kept on this page.</p>
+<div class="tscroll">
+<table class="tbl inc wl">
+<thead><tr><th>Date</th><th class="r">Views</th><th class="r">Keyword comments</th><th class="r">Sign-ups</th><th><span class="vh">Remove</span></th></tr></thead>
+<tbody id="wlRows"></tbody>
+</table>
+</div>
+<p><button type="button" class="dmb" id="wlAdd">Add a reel</button></p>
+<h4 class="sub3">By week</h4>
+<div class="tscroll">
+<table class="tbl inc wl">
+<thead><tr><th>Week of</th><th class="r">Reels</th><th class="r">Views</th><th class="r">Keyword comments</th><th class="r">Sign-ups</th></tr></thead>
+<tbody id="wlWeeks"></tbody>
+</table>
+</div>
+<div class="bbar" aria-hidden="true"><i id="wlBar"></i></div>
+<p class="bgoal" id="wlBench"></p>
+<p class="subnote" id="wlSum"></p>
 </div>
 <h3 class="sub3">What the numbers say</h3>
 <div id="sFinds">
@@ -1446,9 +1471,113 @@ function initDM(){
     if(t) copyText(t.textContent, b);
   });
 }
+function initLog(){
+  var host=document.getElementById('wklog'); if(!host) return;
+  var K='comment-engine-log-v1';
+  var RB=document.getElementById('wlRows'), WB=document.getElementById('wlWeeks');
+  var SUM=document.getElementById('wlSum'), BENCH=document.getElementById('wlBench'), BAR=document.getElementById('wlBar');
+  var ADD=document.getElementById('wlAdd');
+  var BENCHV=51900;
+  var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var data=[];
+  try{ var rr=JSON.parse(localStorage.getItem(K)||'[]'); if(rr&&rr.length&&rr[0]&&typeof rr[0]==='object') data=rr; }catch(e){}
+  if(!data.length) data=[{d:'',v:'',k:'',s:''}];
+  function num(v){ var n=parseFloat(String(v).replace(/[^0-9.]/g,'')); return (isFinite(n)&&n>0)?n:0; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+  function save(){ try{ localStorage.setItem(K, JSON.stringify(data)); }catch(e){} }
+  function weekOf(ds){
+    var p=String(ds||'').split('-'); if(p.length!==3) return '';
+    var d=new Date(+p[0], +p[1]-1, +p[2]); if(isNaN(d.getTime())) return '';
+    var wd=(d.getDay()+6)%7; d.setDate(d.getDate()-wd);
+    return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  }
+  function wlbl(w){ var p=w.split('-'); return (+p[2])+' '+MN[+p[1]-1]+' '+p[0]; }
+  var rows=[];
+  function sync(){
+    for(var i=0;i<rows.length;i++){ var r=rows[i]; data[i]={d:r.d.value,v:r.v.value,k:r.k.value,s:r.s.value}; }
+    save(); calc();
+  }
+  function mk(tdCls, type, label, val){
+    var td=el('td',tdCls);
+    var i=el('input',''); i.type=type; i.inputMode='numeric'; i.min='0'; i.step='1'; i.value=val==null?'':val;
+    i.setAttribute('aria-label',label);
+    i.addEventListener('input',sync); i.addEventListener('change',sync);
+    td.appendChild(i); return {td:td, i:i};
+  }
+  function build(){
+    RB.textContent=''; rows=[];
+    for(var n=0;n<data.length;n++){
+      (function(idx){
+        var e=data[idx]||{};
+        var tr=el('tr','');
+        var dtd=el('td','');
+        var di=el('input',''); di.type='date'; di.value=e.d||''; di.setAttribute('aria-label','Reel date');
+        di.addEventListener('input',sync); di.addEventListener('change',sync);
+        dtd.appendChild(di); tr.appendChild(dtd);
+        var a=mk('r','number','Views',e.v); tr.appendChild(a.td);
+        var b=mk('r','number','Keyword comments',e.k); tr.appendChild(b.td);
+        var c=mk('r','number','Sign-ups',e.s); tr.appendChild(c.td);
+        var x=el('td','r'); var db=el('button','del','Remove'); db.type='button'; db.setAttribute('aria-label','Remove this reel');
+        db.addEventListener('click',function(){ data.splice(idx,1); if(!data.length) data=[{d:'',v:'',k:'',s:''}]; build(); save(); calc(); });
+        x.appendChild(db); tr.appendChild(x);
+        RB.appendChild(tr);
+        rows.push({d:di,v:a.i,k:b.i,s:c.i});
+      })(n);
+    }
+  }
+  function calc(){
+    var reels=0, tv=0, tk=0, ts=0, wk={}, kwv=[];
+    for(var i=0;i<data.length;i++){
+      var e=data[i]||{}; var v=num(e.v), k=num(e.k), s=num(e.s), d=String(e.d||'');
+      if(!d&&!v&&!k&&!s) continue;
+      reels++; tv+=v; tk+=k; ts+=s;
+      var w=weekOf(d);
+      if(w){ if(!wk[w]) wk[w]={n:0,v:0,k:0,s:0}; wk[w].n++; wk[w].v+=v; wk[w].k+=k; wk[w].s+=s; }
+      if(k>0) kwv.push(v);
+    }
+    WB.textContent='';
+    var ks=Object.keys(wk).sort(function(a,b){ return a<b?1:-1; });
+    if(!ks.length){
+      var tr0=el('tr',''); var td0=el('td','',reels?'No dated reels yet.':'No reels logged yet.'); td0.colSpan=5; tr0.appendChild(td0); WB.appendChild(tr0);
+    } else {
+      var wt={n:0,v:0,k:0,s:0};
+      for(var j=0;j<ks.length;j++){
+        var o=wk[ks[j]], tr=el('tr','');
+        tr.appendChild(el('td','mth',wlbl(ks[j])));
+        tr.appendChild(el('td','r',String(o.n)));
+        tr.appendChild(el('td','r',fmt(o.v)));
+        tr.appendChild(el('td','r',fmt(o.k)));
+        tr.appendChild(el('td','r',fmt(o.s)));
+        WB.appendChild(tr);
+        wt.n+=o.n; wt.v+=o.v; wt.k+=o.k; wt.s+=o.s;
+      }
+      var tsr=el('tr','sum');
+      tsr.appendChild(el('td','mth','Total'));
+      tsr.appendChild(el('td','r tot',String(wt.n)));
+      tsr.appendChild(el('td','r tot',fmt(wt.v)));
+      tsr.appendChild(el('td','r tot',fmt(wt.k)));
+      tsr.appendChild(el('td','r tot',fmt(wt.s)));
+      WB.appendChild(tsr);
+    }
+    SUM.textContent=reels?('Logged: '+reels+(reels===1?' reel':' reels')+' · '+fmt(tv)+' views · '+fmt(tk)+' keyword comments · '+fmt(ts)+' sign-ups.'):'No reels logged yet — add a reel to see the week totals.';
+    kwv.sort(function(a,b){ return a-b; });
+    if(kwv.length){
+      var mk_=kwv[Math.floor(kwv.length/2)];
+      var pct=Math.max(0,Math.min(100,Math.round(mk_/BENCHV*100)));
+      BENCH.textContent='Your keyword reels: '+fmt(mk_)+' median views — '+pct+'% of the channel’s 51,900 median on keyword reels — with '+fmt(tk)+' keyword comments.';
+      BAR.style.width=pct+'%';
+    } else {
+      BENCH.textContent='No keyword comments logged yet — the channel’s keyword reels pull a 51,900 median view count.';
+      BAR.style.width='0%';
+    }
+  }
+  ADD.addEventListener('click',function(){ data.unshift({d:'',v:'',k:'',s:''}); build(); calc(); });
+  build(); calc();
+}
 snap();
 initIncome();
 initDM();
+initLog();
 window.addEventListener('scroll',spy,{passive:true});
 window.addEventListener('resize',spy);
 spy();
