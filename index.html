@@ -184,6 +184,15 @@ h3{font-size:17px;line-height:1.35;margin:0 0 6px}
 .wl .del:active{border-color:var(--ink);color:var(--ink)}
 .dms{margin:22px 0 8px;border:1px solid var(--ink);background:var(--card);padding:16px 16px 14px}
 .dms .sub3{margin-top:0}
+.rsl{list-style:none;margin:10px 0 12px;padding:0;border-top:1px solid var(--rule)}
+.rsi{border-bottom:1px solid var(--rule2)}
+.rsrow{display:flex;align-items:flex-start;gap:11px;padding:12px 2px;cursor:pointer}
+.rsrow input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--green)}
+.rsd{flex:0 0 auto;width:78px;font-family:var(--disp);font-size:20px;line-height:1;text-transform:uppercase;color:var(--green)}
+.rsx{flex:1}
+.rsx b{display:block;font-size:15px;line-height:1.3}
+.rsx span{display:block;font-size:13px;line-height:1.45;color:var(--muted);margin-top:2px}
+.rsi.done .rsx b{text-decoration:line-through;color:var(--muted)}
 .dml{list-style:none;margin:8px 0 0;padding:0}
 .dmc{border-top:1px solid var(--rule);padding:12px 0 4px}
 .dmh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:8px}
@@ -372,6 +381,44 @@ var fields=[o,c,g,l];
 for(var i=0;i<fields.length;i++){ fields[i].addEventListener('input',changed); fields[i].addEventListener('change',changed); }
 setInterval(tick,30000);
 tick();
+})();
+</script>
+<div class="board" id="runsheet">
+<h3 class="sub3">Launch-week run sheet</h3>
+<p class="subnote">The five days the doors are open, in order. Tick each step as it goes out; reset the sheet for the next launch. Kept on this page.</p>
+<ol class="rsl" id="rsList">
+<li class="rsi"><label class="rsrow"><input type="checkbox"><span class="rsd">Day 1</span><span class="rsx"><b>The list email</b><span>Doors open: send the email to the list with the link, the price and the five-day window.</span></span></label></li>
+<li class="rsi"><label class="rsrow"><input type="checkbox"><span class="rsd">Days 2–4</span><span class="rsx"><b>The reminder DM</b><span>Send the reminder DM to everyone who commented the keyword and has not joined yet.</span></span></label></li>
+<li class="rsi"><label class="rsrow"><input type="checkbox"><span class="rsd">Day 5</span><span class="rsx"><b>The closing DM</b><span>Last hours: send “Doors close in 10 hours” to the list and the DMs.</span></span></label></li>
+<li class="rsi"><label class="rsrow"><input type="checkbox"><span class="rsd">After close</span><span class="rsx"><b>The results posts</b><span>Post the results — the numbers, the screenshots and the breakdown — so the launch becomes content for the next list.</span></span></label></li>
+</ol>
+<p class="bstate" id="rsState" aria-live="polite">0 of 4 done.</p>
+<p><button type="button" class="dmb" id="rsReset">Reset for the next launch</button></p>
+</div>
+<script>
+(function(){
+'use strict';
+var K='comment-engine-runsheet-v1';
+var box=document.getElementById('rsList'); if(!box) return;
+var st=document.getElementById('rsState'), rst=document.getElementById('rsReset');
+var cbs=box.querySelectorAll('input[type="checkbox"]');
+function save(){ var a=[]; for(var i=0;i<cbs.length;i++) if(cbs[i].checked) a.push(i); try{ localStorage.setItem(K, JSON.stringify(a)); }catch(e){} }
+function count(){
+  var n=0;
+  for(var i=0;i<cbs.length;i++){
+    var li=cbs[i].parentNode.parentNode;
+    if(li&&li.className!==undefined) li.className=cbs[i].checked?'rsi done':'rsi';
+    if(cbs[i].checked) n++;
+  }
+  if(st) st.textContent=n+' of '+cbs.length+' done'+(n===cbs.length?' — the launch is out the door.':'.');
+}
+function load(){
+  try{ var a=JSON.parse(localStorage.getItem(K)||'[]'); if(a&&a.length) for(var i=0;i<a.length;i++){ var j=+a[i]; if(cbs[j]) cbs[j].checked=true; } }catch(e){}
+  count();
+}
+for(var i=0;i<cbs.length;i++) cbs[i].addEventListener('change',function(){ save(); count(); });
+if(rst) rst.addEventListener('click',function(){ for(var i=0;i<cbs.length;i++) cbs[i].checked=false; save(); count(); });
+load();
 })();
 </script>
 <div class="dms" id="dms">
