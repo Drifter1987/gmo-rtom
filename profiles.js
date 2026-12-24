@@ -485,5 +485,147 @@ meth:{what:'The public reels tab of instagram.com/wolfofbey, 341 reels from 7 Ju
 2026-11-03|DfR8G5czaOZ|23300|O|28|ALEX|
 2026-11-02|DfQHRgrIit6|112000|T|4||
 2026-11-02|DfO2KxVIdOu|31200|M|0||
-2026-11-01|DfMnO-roJmV|27100|M|75||`}
+2026-11-01|DfMnO-roJmV|27100|M|75||`},
+
+{id:'dentiflow',cat:'instagram',name:'Dentiflow',handle:'@dentiflow',src:'https://www.instagram.com/dentiflow/reels/',date:'10 Sep 2017 to 22 Dec 2026',
+h1:'The Dental Software Funnel',
+deck:'A Beirut dental-software company ten years into the same product: 78 reels, 117k views, 1,992 followers — and a funnel of named dentists, one-screen demos, a 7-day free trial and a $49-a-month plan. The eight steps the clinic machine runs on.',
+facts:[['78','reels in the sample, 10 Sep 2017 to 22 Dec 2026; 71 of them since 4 Nov 2024'],['117,639','views on the 77 reels that show a count; median 1,290, the largest 4,692'],['1,992','followers; 398 posts on the profile and 1,585 accounts followed'],['$49','a month, billed annually, for the Starting plan — 7 days free in the bio']],
+steps:[
+['Lead with the paperwork, not the software.','Dentiflow was founded in 2015 to take the paper off the dentist’s desk — “no dentist should suffer from extensive paperwork,” says the Our Story page. The strongest opening testimonial starts in the same place: “After 15 years with paper records, Dr. Fares Akl found the perfect digital partner.” The mess is the hook; the software is the answer.','Do: open every pitch with the clinic’s own mess — the files, the drawers, the missed calls — before naming Dentiflow.','Proof: Our Story, founded 2015; Dr. Fares Akl reel, 4 Nov 2024, 2,487 views.'],
+['Put a named dentist on camera for every claim.','37 of the 78 reels are a testimonial, and the caption names the doctor and usually the clinic: Dr. Maya Zeytoun, Dr. Karl Karam, Dr. Gina Khazaal and Dr. Ryan Assaf, Dr. Jana Daou, Dr. Rachaya Zbek, Dr. Mazelassi, Dr. Daniel Kahale, Dr. Pascal Nabhan, Dr. Julien Zeidan and Maria Zei. The two largest testimonials name Dr. Maya Zeytoun (4,553) and Mariana Karam (4,084).','Do: one named dentist a week, filmed in their clinic, saying what changed in their own words.','Proof: 37 testimonial reels of 78; the two largest at 4,553 and 4,084 views.'],
+['Demo one workflow in under a minute.','The feature reels that travel show a screen and a clock: a full patient journey — appointment, invoice, billing — in under 50 seconds (2,805 views), the mobile app away from the clinic, online booking at midnight, the WhatsApp thread, the patient portal. The plain announcements (“Introducing Patient Portal in Dentiflow”) do not.','Do: one workflow, on screen, under a minute; skip the release notes.','Proof: reel DT0PHkDCFWD, 22 Jan 2026, 2,805 views; 19 feature reels, median 355.'],
+['Give the whole team the camera, not only the dentist.','The dental assistant gets her own reels: Rim at Dr. Maryam Nassar’s clinic, a search across the patient file from the assistant’s desk, the office-life posts. “The real secret behind Dentiflow isn’t the software, it’s the team working behind the scenes” (1,744 views). The buyer is a clinic team; the feed shows the team.','Do: film the assistant, the receptionist and the support desk — a clinic is a team sale.','Proof: assistant reels, Sep 2026; team reel DSK-OwGCK2U, 1,744 views.'],
+['Make the free trial the only ask.','The bio says it plainly: “Get Dentiflow FREE for 7-days, no credit card needed!” Every CTA points to the same two doors — the link in bio and WhatsApp. “Book a free demo through the link in bio, or send us ‘WhatsApp’ in a DM” (215 views); “Start your free trial today! Link in our bio”; the phone number +961 76 323 606 in six captions.','Do: one ask on every reel — the 7-day trial in bio, the demo on WhatsApp; never two offers.','Proof: bio, 22 Dec 2026; 28 reels carry a CTA, 10 mention the trial or a demo.'],
+['Price per user and per room, and bill the year.','The Starting plan is $49 a month billed annually for one user and one room, with unlimited records and storage; seats are $9 a user a month and rooms $13, SMS packs $100 for 1,000 a year or $300 for 5,000, data migration ($800) and training ($500) are listed as free. Premium is “coming soon” and corporations go to sales. The entry price stays low; the growth is in the seats and the rooms.','Do: a low entry plan with one seat, then charge for every extra user, room and SMS pack.','Proof: dentiflow.com/plans, 22 Dec 2026.'],
+['Show up where dentists meet.','BIDM, the Beirut International Dental Meeting at the Seaside waterfront: a booth in 2023 and again in 2025, a demo, a plan and a prize draw (2,487 and 782 views). The Christmas Challenge of December 2025 gave five clinics prizes with five dental suppliers as sponsors. The Arabic reel for dentists in Jordan and the “Akwaaba” reel for Dr. Christina Aguilera show a clinic base beyond Lebanon.','Do: one conference a year and one giveaway with the suppliers the clinics already buy from.','Proof: BIDM reels, 2,487 and 782 views; Christmas Challenge winners, 2,181 views; Jordan reel, 10 Jun 2026.'],
+['Keep the promise for a decade, then say it.','Dentiflow was founded in 2015 and is still built and maintained by Tomorrow Services (2015–present; HQ Dubai; 1–10 staff), with a pre-seed from Speed Accelerator listed on Crunchbase. The captions wear the tenure: “After almost 10 years with Dentiflow”, “Since 2018”, “4 years later”, “Ten years in…”. A clinic that stays ten years is the proof no video can buy.','Do: date every testimonial — years on the software is the moat — and make the anniversary the backdrop of the offer.','Proof: ten-year reel, 22 Dec 2026; Dr. Karl Karam “almost 10 years”, 7 Dec 2026; Tomorrow case study; Crunchbase.']
+],
+end:'The end state: every reel names a dentist, shows one screen and asks for the trial or the WhatsApp demo; the trial becomes a $49 year plan, the plan grows by the seat and the room, and ten years of clinics become the case studies for the next country.',
+loop:[
+['The testimonial','37 of 78','A named doctor, a named clinic, a result in their own words.'],
+['The feature demo','Under 50 seconds','One workflow on screen: booking, invoice, billing.'],
+['The ask','Free trial','7 days, no card: link in bio or “WhatsApp” in a DM.'],
+['The price','$49 / month','Billed annually; seats $9, rooms $13, SMS packs $100–$300.'],
+['The proof','10 years','Founded 2015; clinics from Beirut to Ghana.']
+],
+loopNote:'The loop restarts: each new clinic visit becomes the next reel, the reel fills the DMs, and the DMs become the case study for the next country.',
+chexNote:'What a reel does, read from its caption. A reel’s score is the sum of the weights it earns, divided by 9. The weights are my judgement, not Instagram data. All 78 reels are in the library, so the tables count every one of them.',
+checks:[
+['Hook in the first line',0.7,'A question, a confession, a bold claim or a price in the first 110 characters.'],
+['A named dentist or clinic',0.75,'The testimonial names the doctor or the clinic it comes from.'],
+['A feature named or shown',0.65,'A screen or module: booking, billing, chart, reminders, app.'],
+['An outcome claimed',0.6,'Time saved, no-shows gone, records organised, revenue visible.'],
+['A call to action',0.8,'Link in bio, contact us, book a demo, message us, phone number.'],
+['Trial or demo',0.7,'Free 7-day trial, free demo, book a demo.'],
+['Price, offer or deadline',0.5,'A price, a discount, free months, a deadline.'],
+['Event, place or country',0.45,'BIDM, a conference, a city, a market named.'],
+['A question to the audience',0.4,'A question in the caption asking for a reply.']
+],
+finds:[
+['37 of 78','Thirty-seven reels are a dentist’s testimonial, median 1,672 views — and the largest testimonials are the largest reels: Dr. Maya Zeytoun at 4,553 and Mariana Karam at 4,084. The named doctor is the format that works.','37 testimonial reels, all 78'],
+['19 demos, median 355','Feature reels are the second group and the weakest by views: 19 reels, median 355. The exception is the “procedures you never thought possible” demo — 4,692 views, the largest reel in the sample.','19 tactical reels, all 78'],
+['28 · 10','Twenty-eight reels carry a call to action and ten mention the trial or a demo; the 7-day free trial lives in the bio. The feed is built to be watched, not clicked.','CTA and trial counts, all 78'],
+['1,992','398 posts, 78 reels, 1,992 followers and 117,639 views across them — no reel has passed 5,000. The audience is small because the buyer is a clinic, not a crowd.','Profile and reels, 22 Dec 2026'],
+['$49 → $13','The price is per seat and per room: $49 a month for one user and one room billed annually, then $9 a user and $13 a room a month, plus SMS packs at $100 and $300 a year.','dentiflow.com/plans, 2026']
+],
+roleNote:'Each reel gets one role from its caption: offer first, then lead magnet, then keyword CTA, money story, personal story (a dentist’s testimonial), tactical value (a feature demo), engagement bait, and Mindset / life as the default. The role mix counts all 78 reels.',
+inLede:'What the captions and the plans page say the business charges — the prices from dentiflow.com and the offers from the captions, each line linked to its source. These are the company’s own published prices and claims, checked 22 Dec 2026.',
+claims:[
+['2015','Founded','“Dentiflow was founded in 2015 with a team of passionate and creative individuals who share a common belief that no dentist should suffer from extensive paperwork.”','https://dentiflow.com/about/our-story'],
+['22 Dec 2026','7 days free','“Get Dentiflow FREE for 7-days, no credit card needed!” — the profile bio.','https://www.instagram.com/dentiflow/'],
+['2026','$49 / month','Starting plan: $49 per month billed annually — 1 user, 1 surgical room, unlimited patient records and storage.','https://dentiflow.com/plans'],
+['2026','$9 / user · $13 / room','Each extra user is $9 a month and each extra room $13 a month, billed annually.','https://dentiflow.com/plans'],
+['2026','$100–$300 / year','SMS packs: 1,000 SMS for $100 a year, 5,000 for $300 a year.','https://dentiflow.com/plans'],
+['2026','$800 · $500','Data migration ($800) and virtual training ($500) are listed as free add-ons.','https://dentiflow.com/plans'],
+['27 Nov 2025','6 months free','“Just for 3 more Days! Invest in a standard 12-month Dentiflow subscription and receive 6 FULL MONTHS added to your term absolutely FREE.”','https://www.instagram.com/reel/DRjyFJUiPxx/'],
+['22 Dec 2026','10 years','“Ten years in, it means the world to know that clinics across the globe trust Dentiflow every day.”','https://www.instagram.com/reel/DhQJ9eiA9ID/'],
+['4 Nov 2024','15 years of paper','“After 15 years with paper records, Dr. Fares Akl found the perfect digital partner: #Dentiflow!”','https://www.instagram.com/reel/DB8KuW3MyaJ/']
+],
+libLede:'All 78 reels, newest first. Every row carries its role, its score on the nine checks, the word it asks for, any money line, and a link to the reel.',
+calNote:'Built from the feed: five testimonial reels, one feature demo and one personal story every week. Week 4 is a pitch week. Every slot links a reel from the library to copy.',
+calH:'The four-week content plan',calW:'Week',calL:' — pitch week',
+scripts:{h:'DM scripts',note:'Three messages for the funnel — the trial, the demo and the plan close. Copy one and fill in the brackets.',cards:[
+['The trial message','Sent when a dentist comments or DMs “WhatsApp”.','Hey! Here’s your Dentiflow trial link — [link]. It’s free for 7 days and no card is needed. Send me the clinic name and I’ll set the account up with you.'],
+['The demo ask','Sent after the trial starts or a question comes in.','Quick question — how many dentists and how many rooms are in the clinic? I can book a 20-minute demo and show the booking, the chart and the billing on your own setup.'],
+['The plan close','Sent when the trial is ending or an offer is on.','Your 7-day trial ends on [date]. The Starting plan is $49 a month billed annually for one user and one room; extra users are $9 and rooms $13. If you take the year this week, [offer]. Want me to send the link?']
+]},
+meth:{what:'The public reels tab of instagram.com/dentiflow, 78 reels from 10 September 2017 to 22 December 2026 (71 of them from 4 November 2024 on). Views are the tile counts; captions came from Instagram’s public embed page for each reel. The profile bio, followers and link were read from the profile header. Business history: dentiflow.com (Our Story, Plans, Features), the Tomorrow Services case study (project 2015–present, HQ Dubai, 1–10 employees), Crunchbase (founders Joseph Sabbagh, Lucien Chemaly and Samir Khattar; a Speed Accelerator pre-seed), and review scores from Capterra and Software Advice (4.5/5 from 4 reviews each; G2 lists none). The company claims 7 days free and a 10-year history; the prices are the published plans. Revenue and client numbers are not public.',date:'Each reel’s date is decoded from its shortcode. All 78 reels are in the library, so the facts, findings, check and role tables count every one of them.',links:[['Instagram profile','https://www.instagram.com/dentiflow/'],['Reels tab','https://www.instagram.com/dentiflow/reels/'],['Plans','https://dentiflow.com/plans'],['Features','https://dentiflow.com/product/features'],['Our Story','https://dentiflow.com/about/our-story'],['Tomorrow Services case study','https://tomorrow.services/casestudy/dentiflow'],['Crunchbase','https://www.crunchbase.com/organization/dentiflow'],['Capterra reviews','https://www.capterra.com/p/10024473/Dentiflow/'],['Facebook page','https://www.facebook.com/dentiflow/']]},rows:`2026-12-22|DhQJ9eiA9ID|237|P|3||
+2026-12-21|DhNf7ieuPGB|705|T|4||
+2026-12-15|Dg-eic2AusE|811|T|1||
+2026-12-09|Dgu1V6suhxV|1538|P|9||
+2026-12-07|Dgpri-nuphy|333|P|b||
+2026-12-02|Dgcx4aSIaB0|263|M|0||
+2026-12-02|DgdAaDlulaS|602|P|8||
+2026-12-01|DgaUbZAgbWH|279|T|d||
+2026-11-30|DgXeLNjglko|2207|P|7j||
+2026-11-26|DgNLrf7M9UA|1681|P|77||
+2026-11-24|DgIQy4VOcJc|3220|P|f||
+2026-11-19|Df7gLoYuT8r|972|P|a||
+2026-11-16|DfzfcCwN8g-|675|P|b||
+2026-11-13|DfrRDNLui73|215|C|1p|WhatsApp|
+2026-10-02|Dd_uYrPOIK2|922|M|0||
+2026-09-25|DdtX8L6uwSR|1010|T|c||
+2026-09-21|DdjKm6zsQiz|1296|P|2||
+2026-09-17|DdYy81ROJGB|766|P|f||
+2026-09-11|DdJijStgUcS|1737|P|1||
+2026-09-08|DdBsOUvu5u9|778|P|a||
+2026-08-28|Dcld5aTg8sE|1069|T|d||
+2026-08-21|DcTQPJ0OvVe|991|C|g||
+2026-06-10|DZZp9QCuhiB|1500|C|40||
+2026-05-26|DYzciMrI5Il|1799|P|77||
+2026-04-23|DXeaPb0CD0G|3665|P|4f||
+2026-02-14|DUvm6L1iKL_|1290|M|c||
+2026-01-30|DUIv-OhiCFQ|1344|P|7x||
+2026-01-22|DT0PHkDCFWD|2805|T|8v||
+2026-01-20|DTuzTeRCJSS|1719|T|7x||
+2026-01-15|DThspg2COlA|2110|T|c||
+2025-12-22|DSkVgBqiPup|2181|E|0||
+2025-12-12|DSK-OwGCK2U|1744|P|1n||
+2025-12-09|DSCw69viDg0|2679|M|0||
+2025-12-08|DSAbQWxCNRB|801|E|g||
+2025-12-05|DR4nDz1iP_P|444|E|29||
+2025-12-02|DRwl6e3CLSe|3830|E|75||
+2025-11-27|DRjyFJUiPxx|1198|O|1t||6 months free
+2025-11-14|DRB12_YCMvK|878|C|7l||
+2025-11-11|DQ6-xjgiL7Q|3630|M|0||
+2025-10-29|DQZLIEgiMIm|1299|P|f||
+2025-10-23|DQJ0AtjiOra|3244|P|p||
+2025-10-01|DPRWMlSiKaJ|782|E|41||
+2025-09-30|DPOnsAXCJ2S|2487|E|b5||
+2025-09-12|DOgSht0iHXs|1672|P|b||
+2025-09-01|DOD7E_SCL08|1074|L|1c||
+2025-08-21|DNntg2OIh6z|1258|P|7j||
+2025-08-15|DNYXhMRIiSU|1061|M|0||
+2025-08-14|DNVyPlqoVSw|4553|P|7j||
+2025-08-06|DNBI_4EI9ru|3634|E|0||
+2025-08-01|DM0Q9csIktR|1319|L|8t||
+2025-07-26|DMlNzcvIAZb|1711|P|2||
+2025-07-24|DMfru2Eojrr|2091|P|7v||
+2025-07-15|DMIffkkI_Nj|2443|P|7d||
+2025-07-12|DMA2MoyoGI1|4692|T|7t||
+2025-07-03|DLo1SV1IzaG|1525|P|7z||
+2025-06-11|DKw3QAbIxt-|4084|P|1m||
+2025-05-23|DJ_7GddIrUV|1057|P|3||
+2025-05-02|DJJvmYRoqvp|1433|L|1c||
+2025-04-25|DI3u_cCoQ0D|2330|P|2||
+2025-04-21|DItYkMrgYHG|3829|P|a||
+2025-04-11|DIT3uMDoe4N|543|P|2||
+2025-03-30|DH0mzkfAyEn|2042|P|1e||
+2025-02-02|DFk8LXuIW6B|589|T|4||
+2025-01-21|DFFiY_cPeZi|485|P|q||
+2025-01-10|DEpKTHPplAq|355|T|1o||
+2024-12-09|DDXNPjZsZ5t|1545|M|0||
+2024-12-02|DDEXMqEtqwA|504|P|7u||
+2024-11-18|DCgS_sPtPwo|3962|P|2||
+2024-11-14|DCV-xDKsxI4|565|P|e||
+2024-11-07|DCEAuKTO_6-|317|T|1p||
+2024-11-04|DB8KuW3MyaJ|2487|P|f||
+2022-11-01|CkafICstZTs|174|T|4||
+2022-10-26|CkLbj_CsNjj|121|T|4||
+2022-10-18|Cj3Pj2mp5VP|83|T|4||
+2022-10-06|CjYFhA1rmo9|149|T|t||
+2022-07-19|CgM1VeQlnyN|88|T|4||
+2022-03-15|CbIgZwDKLKd|128|T|4||
+2017-09-10|BY28GYCDF4X|0|T|l||`}
 ];

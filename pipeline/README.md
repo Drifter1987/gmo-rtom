@@ -36,6 +36,11 @@ category in the bar.
   Middle East 30 Under 30 2024 profile, the Wolfofbey and Engine sites, and a
   2025 third-party review. The Engine price is not published; the review
   reports $3,000.
+- Dentiflow — the public reels tab of instagram.com/dentiflow, all 78 reels from
+  10 Sep 2017 to 22 Dec 2026, plus dentiflow.com (Our Story, Plans, Features),
+  the Tomorrow Services case study (2015–present, Dubai HQ), Crunchbase
+  (founders, Speed Accelerator pre-seed) and Capterra / Software Advice
+  (4.5/5 from 4 reviews each), checked 22 Dec 2026.
 - Fees for the cost templates, checked 22 Dec 2026: Shopify Basic $39/mo or
   $29/mo annual, online card rate 2.9% + 30¢, 2% third-party gateway;
   Amazon KDP 70% royalty at $2.99–$12.99 and 35% outside that band;
