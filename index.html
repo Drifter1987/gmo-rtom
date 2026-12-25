@@ -120,6 +120,10 @@ h3{font-size:17px;line-height:1.35;margin:0 0 6px}
 .rc-kw{border:1px solid var(--green);color:var(--green-deep);padding:2px 7px;font-weight:600}
 .rc-chk{color:var(--muted)}
 .rc-src{margin-left:auto;white-space:nowrap}
+.rc-note{display:block;margin:8px 0 0}
+.rc-note span{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.rc-note input{width:100%;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);font:14px/1.3 var(--sans);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.rc-note input:focus{border-color:var(--ink)}
 .meth p,.meth li{font-size:15px;line-height:1.55}
 .meth ul{margin:6px 0 10px;padding-left:18px}
 .meth li{margin-bottom:5px}
@@ -1061,9 +1065,12 @@ function moveOf(r){
 }
 var list=document.getElementById('lib'), chips=document.getElementById('chips'), q=document.getElementById('q'), count=document.getElementById('count');
 var filter='all', query='';
-var saved={};
+var saved={}, notes={}, NK='comment-engine-notes-v1';
 function loadSaved(){ saved={}; SK=SAVEDK+':'+curId; try{ var svArr=JSON.parse(localStorage.getItem(SK)||'[]'); if(svArr&&svArr.length) svArr.forEach(function(c){ if(typeof c==='string') saved[c]=true; }); }catch(e){} }
+function loadNotes(){ notes={}; NK='comment-engine-notes-v1:'+curId; try{ var o=JSON.parse(localStorage.getItem(NK)||'{}'); if(o&&typeof o==='object') for(var k in o){ if(typeof o[k]==='string'&&o[k]) notes[k]=o[k]; } }catch(e){} }
+function saveNotes(){ try{ localStorage.setItem(NK, JSON.stringify(notes)); }catch(e){} }
 loadSaved();
+loadNotes();
 function saveNow(){ var a=[]; for(var k in saved) a.push(k); try{ localStorage.setItem(SK, JSON.stringify(a)); }catch(e){} }
 function savedCount(){ var n=0; for(var k in saved) n++; return n; }
 function updateSavedChip(){ var e=document.getElementById('savedN'); if(e) e.textContent=String(savedCount()); }
@@ -1071,14 +1078,14 @@ function toggleSave(code, btn){
   if(saved[code]) delete saved[code]; else saved[code]=true;
   saveNow(); updateSavedChip();
   if(btn){ btn.textContent=saved[code]?'Saved':'Save'; btn.setAttribute('aria-pressed', saved[code]?'true':'false'); }
-  if(filter==='saved') render();
+  render();
 }
 function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined&&txt!==null) e.textContent=txt; return e; }
 function match(r){
   if(filter==='saved'&&!saved[r.c]) return false;
   if(filter!=='all'&&filter!=='saved'&&!testItem(r,filter)) return false;
   if(query){
-    var s=(r.d+' '+r.c+' '+(r.kw||'')+' '+(r.m||'')+' '+(ROLES[r.a]||'')).toLowerCase();
+    var s=(r.d+' '+r.c+' '+(r.kw||'')+' '+(r.m||'')+' '+(ROLES[r.a]||'')+' '+(notes[r.c]||'')).toLowerCase();
     if(s.indexOf(query)<0) return false;
   }
   return true;
@@ -1107,6 +1114,13 @@ function render(){
     var a=el('a','rc-src', UNIT==='price'?('Open '+itemWord(1,1)):'Open reel'); a.href=linkOf(r.c); a.target='_blank'; a.rel='noopener';
     foot.appendChild(a);
     li.appendChild(foot);
+    if(saved[r.c]){
+      var nl=el('label','rc-note');
+      nl.appendChild(el('span','','Note — the hook or format to copy'));
+      var ni=el('input',''); ni.type='text'; ni.value=notes[r.c]||''; ni.placeholder='Type a short note'; ni.setAttribute('aria-label','Note for this reel');
+      (function(code, inp){ inp.addEventListener('input', function(){ var v=inp.value.trim(); if(v) notes[code]=v; else delete notes[code]; saveNotes(); }); })(r.c, ni);
+      nl.appendChild(ni); li.appendChild(nl);
+    }
     frag.appendChild(li);
   }
   list.textContent=''; list.appendChild(frag);
@@ -1443,7 +1457,7 @@ function apply(){
   UNIT=(CAT&&CAT.unit)||'views';
   ROLES=(CAT&&CAT.roles)||BASE_ROLES;
   if(isMe&&!PROF){ rows=[]; W=BASE_W; } else if(!PROF||PROF.builtin){ rows=BASE_ROWS; W=BASE_W; } else { W=(PROF.checks||[]).map(function(c){ return c[1]; }); rows=parseRows(PROF.rows||'',W); }
-  filter='all'; query=''; if(q) q.value=''; loadSaved();
+  filter='all'; query=''; if(q) q.value=''; loadSaved(); loadNotes();
   if(isMe){ var e; if(!PROF){ emptyCat(); } else { if(PROF.builtin) restore(); else fillProfile(PROF);
     if(S('sMeta')) S('sMeta').textContent='My profile · '+((catOf(curCat)||{}).name||'');
     if(S('sTitle')) S('sTitle').textContent='My profile';
