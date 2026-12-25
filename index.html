@@ -574,7 +574,7 @@ load();
 </div>
 <div class="track" id="incTracker">
 <h3 class="sub3">My profile — your streams, costs and income</h3>
-<p class="subnote">Your own business, followed against the profile above. Each stream carries a setup cost (charged once, in the month you pick), a monthly fee and a percent (and fixed cents) of each sale; each month gives gross, costs and net. Kept on this page, so a reload keeps them.</p>
+<p class="subnote">Your own business, followed against the profile above. Each stream carries a setup cost (charged once, in the month you pick), a monthly fee and a percent (and fixed cents) of each sale; each month gives gross, costs and net, plus the break-even line — the price per sale that covers that month’s fixed cost (the monthly fee plus the setup in the month it is charged), and how many sales at the $ per sale figure clear it. Kept on this page, so a reload keeps them.</p>
 <div id="incBody"></div>
 </div>
 </section>
@@ -1244,7 +1244,7 @@ function initIncome(){
     stm.appendChild(sf);
     var tbl=document.createElement('table'); tbl.className='tbl inc';
     var th=document.createElement('thead'); var thr=el('tr','');
-    thr.appendChild(el('th','','Month')); thr.appendChild(el('th','r','Gross $')); thr.appendChild(el('th','r','Sales #')); thr.appendChild(el('th','r','Costs $')); thr.appendChild(el('th','r','Net $'));
+    thr.appendChild(el('th','','Month')); thr.appendChild(el('th','r','Gross $')); thr.appendChild(el('th','r','Sales #')); thr.appendChild(el('th','r','Costs $')); thr.appendChild(el('th','r','Net $')); thr.appendChild(el('th','r','Break-even $')); thr.appendChild(el('th','r','Break-even #'));
     th.appendChild(thr); tbl.appendChild(th);
     var tb=document.createElement('tbody');
     var mrows=[];
@@ -1257,8 +1257,10 @@ function initIncome(){
       var t2=el('td','r'); t2.appendChild(ni); tr.appendChild(t2);
       var t3=el('td','r','$0'); tr.appendChild(t3);
       var t4=el('td','tot','$0'); tr.appendChild(t4);
+      var t5=el('td','r','—'); tr.appendChild(t5);
+      var t6=el('td','r','—'); tr.appendChild(t6);
       tb.appendChild(tr);
-      mrows.push({g:gi,n:ni,c:t3,net:t4});
+      mrows.push({g:gi,n:ni,c:t3,net:t4,be:t5,bn:t6});
     }
     var sr=el('tr','sum');
     sr.appendChild(el('td','mth','Total'));
@@ -1266,10 +1268,12 @@ function initIncome(){
     sr.appendChild(el('td','r',''));
     var sc=el('td','tot','$0'); sr.appendChild(sc);
     var sn=el('td','tot','$0'); sr.appendChild(sn);
+    var sb=el('td','tot','—'); sr.appendChild(sb);
+    var sb2=el('td','tot','—'); sr.appendChild(sb2);
     tb.appendChild(sr); tbl.appendChild(tb);
-    stm.appendChild(tbl);
+    var tw=el('div','tscroll'); tw.appendChild(tbl); stm.appendChild(tw);
     host.appendChild(stm);
-    blocks.push({su:su,sm:sm,fee:fee,pct:pct,fix:fix,mrows:mrows,sum:{g:sg,c:sc,net:sn}});
+    blocks.push({su:su,sm:sm,fee:fee,pct:pct,fix:fix,mrows:mrows,sum:{g:sg,c:sc,net:sn,be:sb,bn:sb2}});
   }
   var yt=document.createElement('table'); yt.className='tbl inc';
   var yth=document.createElement('thead'); var ytr=el('tr','');
@@ -1318,17 +1322,22 @@ function initIncome(){
     for(var s=0;s<4;s++){
       var b=blocks[s]; var su=num(b.su.value), sm=b.sm.value===''?-1:+b.sm.value, fee=num(b.fee.value), pct=num(b.pct.value), fix=num(b.fix.value);
       data.s[s]={t:su,m:sm,f:fee,p:pct,x:fix};
-      var tg=0, tc=0, tn=0;
+      var tg=0, tc=0, tn=0, tf=0, tns=0;
       for(var m=0;m<12;m++){
         var key=year+'-'+m+'-'+s;
         var g=num(b.mrows[m].g.value), n=Math.round(num(b.mrows[m].n.value));
         data.g[key]=g; data.n[key]=n;
-        var c=fee+fix*n+g*pct/100+(m===sm?su:0);
+        var fixed=fee+(m===sm?su:0);
+        var c=fixed+fix*n+g*pct/100;
         var net=g-c; snets[s][m]=net;
         b.mrows[m].c.textContent=fmt(c); b.mrows[m].net.textContent=fmt(net);
-        tg+=g; tc+=c; tn+=net; ym[m]+=net; yc[m]+=c; yg[m]+=g;
+        b.mrows[m].be.textContent=fixed<=0?'$0':(n>0?fmt(fixed/n):'—');
+        b.mrows[m].bn.textContent=fixed<=0?'0':(fix>0?String(Math.ceil(fixed/fix)):'—');
+        tg+=g; tc+=c; tn+=net; ym[m]+=net; yc[m]+=c; yg[m]+=g; tf+=fixed; tns+=n;
       }
       b.sum.g.textContent=fmt(tg); b.sum.c.textContent=fmt(tc); b.sum.net.textContent=fmt(tn);
+      b.sum.be.textContent=tf<=0?'$0':(tns>0?fmt(tf/tns):'—');
+      b.sum.bn.textContent=tf<=0?'0':(fix>0?String(Math.ceil(tf/fix)):'—');
       TG+=tg; TC+=tc; TN+=tn;
     }
     for(var m3=0;m3<12;m3++){ yrows[m3].g.textContent=fmt(yg[m3]); yrows[m3].c.textContent=fmt(yc[m3]); yrows[m3].net.textContent=fmt(ym[m3]); }
