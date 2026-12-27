@@ -610,6 +610,7 @@ load();
 <button type="button" data-f="big">1M+ <i>14</i></button>
 </div>
 <p class="count" id="count" role="status">Showing all 341 reels, newest first.</p>
+<p class="bkrow"><button type="button" class="dmb" id="copySaved">Copy saved reels</button><span class="bstate" id="copyMsg" aria-live="polite"></span></p>
 </div>
 <ol class="lib" id="lib"></ol>
 <noscript><p class="subnote">The list is drawn by the script on this page. Open the HTML in a browser to see all 341 reels.</p></noscript>
@@ -1233,6 +1234,40 @@ if(chips){
   });
 }
 if(q){ q.addEventListener('input',function(){ query=(q.value||'').trim().toLowerCase(); render(); }); }
+var copyBtn=document.getElementById('copySaved'), copyMsg=document.getElementById('copyMsg'), copyT=null;
+function copyPlain(txt, cb){
+  function legacy(){
+    var ta=document.createElement('textarea');
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0, txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); cb(ok);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ cb(true); }, legacy);
+  } else legacy();
+}
+if(copyBtn){
+  copyBtn.addEventListener('click', function(){
+    var view=rows.slice().sort(function(x,y){ var dx=x.d||'', dy=y.d||''; return dx<dy?-1:dx>dy?1:0; });
+    var out=[];
+    for(var i=view.length-1;i>=0;i--){
+      var r=view[i]; if(!saved[r.c]) continue;
+      var ln=[];
+      ln.push((r.d||'')+' · '+fmtV(r.v)+(UNIT==='views'?' views':''));
+      ln.push(linkOf(r.c));
+      if(notes[r.c]) ln.push('Note: '+notes[r.c]);
+      out.push(ln.join('\n'));
+    }
+    if(!out.length){ copyMsg.textContent='No '+itemWord(0)+' saved yet — press Save on any '+itemWord(1)+'.'; return; }
+    copyPlain(out.join('\n\n'), function(ok){
+      copyMsg.textContent=ok?('Copied '+out.length+' saved '+itemWord(out.length)+'.'):'Could not copy — try again.';
+      if(copyT) clearTimeout(copyT);
+      copyT=setTimeout(function(){ copyMsg.textContent=''; }, 3000);
+    });
+  });
+}
 var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
 var secs=tabs.map(function(a){ return document.querySelector(a.getAttribute('href')); });
 function spy(){
