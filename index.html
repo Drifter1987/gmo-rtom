@@ -532,6 +532,12 @@ load();
 <tr><td class="who">Offer / scarcity</td><td class="r">8</td><td class="r">32,600</td><td class="r">54,738</td></tr>
 </tbody>
 </table>
+<h3 class="sub3">Keyword report</h3>
+<p class="subnote">Every word the profile asks for in its captions, with the number of reels and the median views for that word — so you can see which words pull. Sorted by median views.</p>
+<table class="tbl">
+<thead><tr><th>Keyword</th><th class="r">Reels</th><th class="r">Median views</th></tr></thead>
+<tbody id="sKwRows"></tbody>
+</table>
 </section>
 
 <section id="income" class="sec wrap">
@@ -1555,7 +1561,26 @@ function apply(){
     if(S('sFacts')) S('sFacts').innerHTML=factsHTML(MYF);
     if(S('sMeth')) S('sMeth').innerHTML='<h3>What this is</h3><p>Your own business, kept on this page. The four streams — old business, services, investments, launch — carry your setup cost (charged once, in the month you choose), a monthly fee and a percent (and fixed cents) of each sale; every month shows gross, costs and net, and the year table adds them up. The playbook, engine, library and scripts above are the profile you follow.</p>';
     } } else if(PROF&&PROF.builtin){ restore(); } else if(PROF){ fillProfile(PROF); } else { emptyCat(); }
-  buildChips(); render(); buildCal(); initScorer();
+  buildChips(); render(); buildCal(); initScorer(); buildKwReport();
+}
+function buildKwReport(){
+  var tb=document.getElementById('sKwRows'); if(!tb) return;
+  var map={};
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i], k=String(r.kw||'').trim(); if(!k) continue;
+    if(!map[k]) map[k]=[];
+    map[k].push(r.v||0);
+  }
+  var arr=[];
+  for(var k in map){
+    var vs=map[k].sort(function(x,y){ return x-y; });
+    arr.push({k:k,n:vs.length,med:vs[Math.floor(vs.length/2)]});
+  }
+  arr.sort(function(a,b){ return (b.med-a.med)||(b.n-a.n)||(a.k<b.k?-1:a.k>b.k?1:0); });
+  var h='';
+  for(var j=0;j<arr.length;j++) h+='<tr><td class="who">'+esc(arr[j].k)+'</td><td class="r">'+arr[j].n+'</td><td class="r">'+fmtV(arr[j].med)+'</td></tr>';
+  if(!arr.length) h='<tr><td colspan="3">No keyword in these captions yet.</td></tr>';
+  tb.innerHTML=h;
 }
 function emptyCat(){
   var cat=catOf(curCat)||{}, e;
